@@ -65,6 +65,30 @@ when the numbers don't support it. Articles like "Is my shop too small" and
 anything as an engineering sign-off. Safety assessments go to a qualified
 person; no safeguarding instructions.
 
+### Examples from your day job
+
+Lean work done for an employer is the most credible material you have: it is
+the theory-to-practice experience the articles promise. Use the method and
+the lessons; keep the employer out.
+
+- **Generalize.** Never publish their data, part numbers, product types,
+  customers or results. Use invented round numbers, labelled as examples.
+- **Anonymize harder than feels necessary.** A product type plus a location
+  can identify a local manufacturer. "A high-mix assembly shop" is enough.
+- **Assume the employer and coworkers will read it.** Write nothing you
+  wouldn't say to them directly.
+- **Timing.** Don't publish anything resembling a project the employer
+  hasn't decided on yet.
+- **Contract.** Check the employment agreement for confidentiality,
+  intellectual property, outside-work and non-solicitation clauses before
+  publishing, and before taking clients in the same industry.
+- **No employer name or case study** without written permission.
+- **Write from what you did, not what you read.** Cite the book for the
+  method (e.g. Rother and Shook, *Learning to See*, for value stream mapping).
+  The article's value is what happened when you applied it.
+- **Write each lean article after doing that step for real.** A project's
+  order of work is a ready-made article sequence.
+
 ---
 
 ## 4. House formula: theory → practice → KPI
@@ -182,19 +206,31 @@ each supporting article links to its pillar and to the next stage.
 
 **Cluster 1: Lean in practice** (new). Pillar: *Fix the process before you
 automate it.*
-- The eight wastes, found on a one-hour floor walk
-- Find your bottleneck in one shift
+- Where to start in a high-mix shop: runners, repeaters and strangers
+  (parts built most months, some months, or once or twice)
+- Group parts into product families before you map anything
+- Value stream mapping: by hand on the floor first, clean copy after
 - Takt time vs. cycle time
+- How many operators does a cell need? (Total work content ÷ takt. If the
+  answer is just over a whole number, remove waste before adding a person.)
+- Find your bottleneck in one shift (TOC, theory of constraints)
+- The eight wastes, found on a one-hour floor walk
 - Cutting changeover time (SMED, single-minute exchange of die)
 - Standard work: why automation needs it first
 - 5S that lasts past the first month
-- Value stream mapping for a small shop
 
 **Cluster 2: Measuring.** Pillar: *The five numbers a small shop should
 track.*
+- Is your time study data good enough to decide on? (Checks: too many times
+  ending in 0 or 5, duplicates, extreme batches. Use the median; re-time only
+  the shortlist instead of cleaning everything.)
+- Pareto your labour minutes (quantity × time), not your part list
 - **OEE explained**
 - Tracking downtime by hand
-- How to run a time study
+- How to run a time study: stopwatch or video, broken into elements
+- Tracking setup, cycle and changeover time without replacing your ERP
+  (enterprise resource planning system)
+- Kanban with cards first, backed by the ERP you already have
 - Burdened labour rate: what an hour actually costs
 - Before and after: how to prove an improvement worked
 
@@ -214,13 +250,21 @@ The `category` field allows only `benefits` and `methods`. Lean articles fit
 `methods` for now; if Cluster 1 grows, add a third category (a small code
 change).
 
-**Suggested first five** (order matters, since later articles link back):
+**Suggested first five.** Start with work you have already done; later
+articles link back to these.
 
 1. Fix the process before you automate it: the pillar, states your position.
-2. OEE explained: the entry point to measuring.
-3. Tracking downtime by hand: the first worksheet, produces intake data.
-4. How to calculate automation payback: turns that data into a decision.
+2. Is your time study data good enough to decide on?: done first-hand, and
+   few articles cover it.
+3. Pareto your labour minutes; runners, repeaters and strangers: done
+   first-hand, gives the reader a first analysis to run on their own records.
+4. How to calculate automation payback: outline exists, links the calculator.
 5. Is my shop too small for automation?: the most common objection.
+
+After that, follow the order you do the work in: product families, re-timing
+the shortlist, current-state map, future-state map, cell design and takt,
+kanban and labour tracking. Machine-focused topics (OEE, downtime) fit
+whenever a machine-heavy example is at hand.
 
 ---
 
