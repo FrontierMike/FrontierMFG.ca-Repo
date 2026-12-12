@@ -1,5 +1,5 @@
 /* Hallmark · shape: Conversational FAQ (/), the other routes in Rows, Table, Steps, Form and Index beats · genre: modern-minimal · theme: Wayfind (deal 2/3, seed custom-machine-fixtures-pneumatics-0ad1·d76abdda·2026-12-12·r0) · redesign: full · draw: 982e6e
- * hero: Poster (/), Stage (/about), Banner (/services, /how-it-works, /blog, /contact, /payback-calculator) · nav: masthead · footer: statement · imagery: the product (shop drawing FM-001), the owner's portrait · signature: the home page set as a drawing sheet, the clamp fixture drawn large inside its zoned frame · wayfind: night, brand safety orange in place of cobalt and amber, Archivo kept for the wordmark
+ * hero: Poster (/), Stage (/about), Banner (/services, /how-it-works, /blog, /contact, /payback-calculator) · nav: masthead · footer: statement · imagery: the product (shop drawing FM-001), the owner's portrait · signature: the home page set as a drawing sheet, the clamp fixture drawn large inside its zoned frame · texture: 32px drafting grid on the drawing sheet, page headers and three bands, kept from the live design · wayfind: night, brand safety orange in place of cobalt and amber, Archivo kept for the wordmark
  * axes: dark/mono/warm · posture: committed · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: H, long kept copy crowds some screens; questions set as big mono heads and every answer pushed into ruled rows so the squint still reads */
 /* Hallmark · waive 64 · Chivo Mono sets every label, table head and button on every route · mono is Wayfind's material: the board face runs the whole site, as the theme file states */
@@ -21,6 +21,19 @@
 @import "tailwindcss";
 @import "./tokens.css";
 @import "./base.css" layer(base);
+
+/* ---------------------------------------------------------------------------
+   Drafting grid: one faint 32px grid, carried over from the live design. The
+   home drawing sheet, the page headers, and the assessment, service-area and
+   calculator bands.
+   --------------------------------------------------------------------------- */
+.grid-paper, .sheet__inner, .banner, .stage, .article-head {
+  background-image:
+    linear-gradient(var(--color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.section.grid-paper { border-block: var(--rule-hair) solid var(--color-rule); }
 
 /* ---------------------------------------------------------------------------
    Frame
