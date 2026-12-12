@@ -1,8 +1,7 @@
 ---
-// Closing call to action: "Start a project". Ends every page except Contact.
-// The phone and email buttons are optional; anything in the default slot
-// renders under the copy.
-import { ArrowRight } from '@lucide/astro';
+// The close that ends every page except Contact: the question, the next step,
+// and the contact details. Phone and email rows are optional; anything in the
+// default slot renders under the copy.
 import { business, telHref } from '../data/site';
 
 interface Props {
@@ -12,25 +11,28 @@ interface Props {
   email?: boolean;
 }
 const {
-  title = "Let's look at it together.",
+  title = "Let’s look at it together.",
   copy = 'Send me a few lines about the machine, part or process. I reply within one business day.',
   phone = false,
   email = true,
 } = Astro.props;
 ---
-<section class="band-dark">
-  <div class="hazard" aria-hidden="true"></div>
-  <div class="wrap" style="padding-block:clamp(72px,8vw,112px);display:flex;flex-wrap:wrap;gap:40px;align-items:flex-end;justify-content:space-between;">
-    <div data-reveal style="flex:1 1 520px;min-width:0;max-width:760px;">
-      <div class="label" style="margin-bottom:16px;">Next step</div>
-      <h2 class="display" style="font-size:clamp(2.25rem,1.6rem + 2.2vw,3.625rem);line-height:1.02;">{title}</h2>
-      <p class="lead" style="margin-top:20px;font-size:19px;">{copy}</p>
-      <slot />
-    </div>
-    <div style="flex:0 1 380px;display:flex;flex-direction:column;gap:12px;">
-      <a href="/contact" class="btn btn-primary btn-lg">Start a project <ArrowRight class="arrow" size={18} stroke-width={2} aria-hidden="true" /></a>
-      {phone && business.phone && <a href={telHref} class="btn btn-secondary btn-mono">{business.phone}</a>}
-      {email && <a href={`mailto:${business.email}`} class="btn btn-secondary btn-mono">{business.email}</a>}
+<section class="section section--last">
+  <div class="container">
+    <div class="qa cols">
+      <div class="close__head">
+        <h2>{title}</h2>
+        <p class="lead">{copy}</p>
+        <slot />
+      </div>
+      <div class="close__end">
+        <a href="/contact" class="btn btn--primary btn--block">Start a project</a>
+        <dl class="status">
+          {phone && business.phone && <div><dt>Phone</dt><dd><a href={telHref} class="link">{business.phone}</a></dd></div>}
+          {email && <div><dt>Email</dt><dd><a href={`mailto:${business.email}`} class="link">{business.email}</a></dd></div>}
+          <div><dt>Based in</dt><dd>{business.locality}, {business.region}</dd></div>
+        </dl>
+      </div>
     </div>
   </div>
 </section>

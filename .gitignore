@@ -28,3 +28,6 @@ public/AdobeStock_*
 
 # redundant design-handoff archive (extracted folder is kept in the repo)
 Tailwind webpage creation.zip
+
+# Hallmark working files (screenshots, compare page)
+.hallmark/

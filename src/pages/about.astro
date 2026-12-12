@@ -4,11 +4,12 @@ import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ContactCta from '../components/ContactCta.astro';
+import SectionHead from '../components/SectionHead.astro';
 import mike from '../assets/mike-wait.jpg';
 
 // Career as a drawing revision table. Employer names are left out on purpose.
 const revisions = [
-  { rev: 'A', year: '2008', text: "C-level welding program, Kwantlen Polytechnic University. Dean's honour roll." },
+  { rev: 'A', year: '2008', text: "C-level welding program, Kwantlen Polytechnic University. Dean’s honour roll." },
   { rev: 'B', year: '2011', text: 'Welding, fabrication, machining and millwright work in marine, sawmill and structural shops.' },
   { rev: 'C', year: '2016', text: 'Founded Frontier Manufacturing Services.' },
   { rev: 'D', year: '2017', text: 'BCIT: Mechanical Engineering Technology diploma, then B.Eng (Mechanical), 2021. Baja SAE team captain and chief engineer.' },
@@ -41,79 +42,82 @@ const credentials = [
   breadcrumb={[['About', '/about']]}
 >
   <Header />
-  <main>
-    <section class="band-dark blueprint" style="border-bottom:1.5px solid var(--frame);">
-      <div class="wrap" style="padding-block:clamp(56px,6vw,96px);display:flex;flex-wrap:wrap;gap:48px 64px;align-items:center;">
-        <div style="flex:1.3 1 520px;min-width:0;">
-          <div class="label" style="margin-bottom:20px;">About</div>
-          <h1 class="display h1">A designer who started on the shop floor.</h1>
-          <p class="lead" style="margin-top:24px;max-width:640px;">Frontier Manufacturing Services is Mike Wait: an engineer in training (EIT) with a decade of welding, machining and millwright work behind the degree.</p>
+  <main id="main">
+    <section class="stage">
+      <div class="container stage__grid">
+        <div class="stage__text">
+          <h1>A designer who started on the shop floor.</h1>
+          <p class="lead">Frontier Manufacturing Services is Mike Wait: an engineer in training (EIT) with a decade of welding, machining and millwright work behind the degree.</p>
         </div>
-        <Image
-          src={mike}
-          alt="Portrait of Mike Wait"
-          widths={[440, 880]}
-          sizes="(min-width: 900px) 440px, 100vw"
-          loading="eager"
-          style="display:block;flex:1 1 340px;min-width:0;max-width:440px;width:100%;height:auto;aspect-ratio:4 / 5;object-fit:cover;object-position:50% 30%;background:#0B0B0C;border:1.5px solid var(--frame);box-shadow:8px 8px 0 var(--color-safety);"
-        />
+        <figure class="portrait">
+          <Image
+            src={mike}
+            alt="Portrait of Mike Wait"
+            widths={[528, 1024]}
+            sizes="(min-width: 60rem) 528px, 100vw"
+            loading="eager"
+          />
+        </figure>
       </div>
     </section>
 
-    <section class="band-dark" style="padding-block:clamp(64px,7vw,104px);">
-      <div class="wrap" style="display:flex;flex-wrap:wrap;gap:48px 64px;">
-        <div data-reveal style="flex:1 1 480px;min-width:0;">
-          <div class="label" style="margin-bottom:14px;">The short version</div>
-          <p style="margin:0 0 18px;font-size:18px;">I started welding in 2011, and spent the next decade in marine, sawmill and structural shops: welding, machining, installing and fixing equipment. That's where I learned how things actually get built, and why some designs fight the people building them.</p>
-          <p style="margin:0 0 18px;font-size:18px;">After a diploma and a mechanical engineering degree at BCIT, I've designed custom automated machines and robot cells, material handling for heavy industry, production tooling, and high-volume vehicle components.</p>
-          <p class="strong" style="margin:0;font-size:18px;">Frontier is where those two halves meet. You get designs that have been checked against the shop floor, from someone who can also pick up the welder.</p>
+    <section class="section section--first">
+      <div class="container">
+        <div class="qa cols">
+          <div class="short__text">
+            <h2>The short version</h2>
+            <p>I started welding in 2011, and spent the next decade in marine, sawmill and structural shops: welding, machining, installing and fixing equipment. That’s where I learned how things actually get built, and why some designs fight the people building them.</p>
+            <p>After a diploma and a mechanical engineering degree at BCIT, I’ve designed custom automated machines and robot cells, material handling for heavy industry, production tooling, and high-volume vehicle components.</p>
+          </div>
+          <p class="short__line">Frontier is where those two halves meet. You get designs that have been checked against the shop floor, from someone who can also pick up the welder.</p>
         </div>
-        <div data-reveal style="flex:1 1 480px;min-width:0;">
-          <div class="label" style="margin-bottom:14px;">Revision history</div>
-          <ol style="list-style:none;margin:0;padding:0;border:1.5px solid var(--frame);background:var(--color-steel-900);font-size:15.5px;">
-            <li aria-hidden="true" style="display:flex;gap:16px;padding:13px 18px;border-bottom:1px solid var(--line);background:var(--color-steel-800);"><span class="label" style="flex:0 0 34px;">Rev</span><span class="label" style="flex:0 0 82px;">Year</span><span class="label">Description</span></li>
-            {revisions.map((r) => (
-              <li style="display:flex;gap:16px;padding:13px 18px;border-bottom:1px solid var(--line);"><span class="label-muted" style="flex:0 0 34px;">{r.rev}</span><span class="mono" style="flex:0 0 82px;font-size:12px;letter-spacing:0.12em;color:var(--text);">{r.year}</span><span>{r.text}</span></li>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="qa">
+          <SectionHead title="Revision history" />
+          <table class="table table--stack">
+            <thead><tr><th class="table__rev" scope="col">Rev</th><th class="table__year" scope="col">Year</th><th scope="col">Description</th></tr></thead>
+            <tbody>
+              {revisions.map((r) => (
+                <tr><td>{r.rev}</td><td>{r.year}</td><td>{r.text}</td></tr>
+              ))}
+              <tr class="is-now"><td>G</td><td>Now</td><td>Design services for BC manufacturers, under the Frontier name.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--l">
+      <div class="container">
+        <div class="qa">
+          <SectionHead title="Toolbox" lead="Desk tools and shop tools." />
+          <div class="tool-grid">
+            {toolbox.map((g) => (
+              <div>
+                <h3>{g.title}</h3>
+                <ul class="chips">{g.items.map((it) => <li>{it}</li>)}</ul>
+              </div>
             ))}
-            <li style="display:flex;gap:16px;padding:13px 18px;background:var(--color-safety-wash);"><span class="label" style="flex:0 0 34px;">G</span><span class="label" style="flex:0 0 82px;">Now</span><span class="strong">Design services for BC manufacturers, under the Frontier name.</span></li>
-          </ol>
+          </div>
+          <div class="also">
+            <h3>Built for fun</h3>
+            <ul>
+              {forFun.map((f) => <li>{f}</li>)}
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="band-steel" style="padding-block:clamp(64px,7vw,104px);">
-      <div class="wrap">
-        <div style="max-width:720px;margin-bottom:40px;">
-          <div class="label" style="margin-bottom:14px;">Toolbox</div>
-          <h2 class="display h2-sm">Desk tools and shop tools.</h2>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:20px;">
-          {toolbox.map((g, i) => (
-            <div class="card" data-reveal style={`--reveal-delay:${i * 70}ms;flex:1 1 260px;min-width:0;padding:22px;`}>
-              <h3 class="label-text" style="margin-bottom:14px;font-weight:500;">{g.title}</h3>
-              <ul class="chips">{g.items.map((it) => <li>{it}</li>)}</ul>
-            </div>
-          ))}
-        </div>
-        <div style="margin-top:28px;border-top:1px solid var(--line);padding-top:20px;display:flex;flex-wrap:wrap;gap:10px 40px;font-size:15px;">
-          <span class="label-muted" style="flex:0 0 auto;padding-top:2px;">Built for fun</span>
-          <ul style="flex:1 1 600px;margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 32px;">
-            {forFun.map((f) => <li style="flex:1 1 320px;">— {f}</li>)}
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="band-dark" style="padding-block:clamp(56px,6vw,88px);">
-      <div class="wrap">
-        <ul class="cells">
-          {credentials.map((c) => (
-            <li style="flex:1 1 240px;padding:20px 22px;">
-              <div class="label-muted" style="font-size:10.5px;">{c.label}</div>
-              <div class="strong">{c.value}</div>
-            </li>
-          ))}
-        </ul>
+    <section class="section section--s">
+      <div class="container">
+        <dl class="status cols-status">
+          {credentials.map((c) => <div><dt>{c.label}</dt><dd>{c.value}</dd></div>)}
+        </dl>
       </div>
     </section>
 

@@ -1,5 +1,4 @@
 ---
-import { MapPin } from '@lucide/astro';
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -29,62 +28,55 @@ const nextSteps = [
   breadcrumb={[['Contact', '/contact']]}
 >
   <Header />
-  <main>
+  <main id="main">
 
     <PageHero
-      eyebrow="Start a project"
-      title="Tell us what's going on."
+      title="Tell us what’s going on."
       lead="A few lines about the machine, fixture, part or process is enough to start. We reply within one business day. Booking a Productivity Assessment? Pick it from the list."
     />
 
-    <section class="band-steel section">
-      <div class="wrap grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] items-start">
-        <div>
-          <dl style="margin:0;display:flex;flex-direction:column;">
-            {contactRows.map((row, i) => (
-              <div style={`display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:baseline;padding:16px 0;${i > 0 ? 'border-top:1px solid var(--line);' : ''}`}>
-                <dt class="label-muted">{row.label}</dt>
-                <dd style="margin:0;font-size:17px;color:var(--text);overflow-wrap:anywhere;">
-                  {row.href ? <a href={row.href} class="link" style="font-weight:500;">{row.value}</a> : row.value}
-                </dd>
+    <section class="section section--first">
+      <div class="container cols">
+        <div class="contact__info">
+          <dl class="status">
+            {contactRows.map((row) => (
+              <div>
+                <dt>{row.label}</dt>
+                <dd>{row.href ? <a href={row.href} class="link">{row.value}</a> : row.value}</dd>
               </div>
             ))}
           </dl>
-          <div class="card" style="margin-top:32px;padding:26px;">
-            <div class="label" style="margin-bottom:16px;">What happens next</div>
-            <ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;">
-              {nextSteps.map((c, i) => (
-                <li style="display:flex;gap:14px;font-size:16px;line-height:1.5;"><span class="mono" style="color:var(--accent-text);font-weight:500;">{String(i + 1).padStart(2, '0')}</span> {c}</li>
-              ))}
+          <div>
+            <h2 class="who__name" style="margin-bottom:var(--space-lg);">What happens next</h2>
+            <ol class="next">
+              {nextSteps.map((c) => <li>{c}</li>)}
             </ol>
           </div>
         </div>
-        <div>
+        <div class="contact__form">
           <ContactForm />
         </div>
       </div>
     </section>
 
     <!-- Service area -->
-    <section id="service-area" class="band-dark blueprint section">
-      <div class="wrap">
-        <SectionHead
-          eyebrow="Service area"
-          title="On your floor, anywhere in Metro Vancouver and the Fraser Valley."
-          lead={`The first step happens on your floor, not over email. We're based in ${business.locality}, ${business.regionName}, and we drive out to shops across the region.`}
-          gap={48}
-        />
-        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {serviceAreaGroups.map((g, i) => (
-            <div class="card" data-reveal style={`--reveal-delay:${i * 70}ms;padding:26px;`}>
-              <h3 class="label" style="display:flex;align-items:center;gap:8px;margin:0 0 16px;"><MapPin size={16} stroke-width={1.75} aria-hidden="true" /> {g.label}</h3>
-              <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;">
-                {g.cities.map((c) => <li style="font-size:15.5px;line-height:1.4;">{c}</li>)}
-              </ul>
-            </div>
-          ))}
+    <section id="service-area" class="section section--l">
+      <div class="container">
+        <div class="qa">
+          <SectionHead
+            title="On your floor, anywhere in Metro Vancouver and the Fraser Valley."
+            lead={`The first step happens on your floor, not over email. We’re based in ${business.locality}, ${business.regionName}, and we drive out to shops across the region.`}
+          />
+          <ul class="status">
+            {serviceAreaGroups.map((g) => (
+              <li class="area-row">
+                <h3 class="status__v">{g.label}</h3>
+                <span>{g.cities.join(', ')}</span>
+              </li>
+            ))}
+          </ul>
+          <p style="margin-top:var(--space-lg);" class="small">Further afield, like the Interior, Vancouver Island, or Alberta, is workable for larger projects. Ask and we’ll tell you honestly whether the travel makes sense.</p>
         </div>
-        <p style="font-size:15.5px;line-height:1.6;color:var(--text-muted);margin:24px 0 0;max-width:660px;">Further afield, like the Interior, Vancouver Island, or Alberta, is workable for larger projects. Ask and we'll tell you honestly whether the travel makes sense.</p>
       </div>
     </section>
 

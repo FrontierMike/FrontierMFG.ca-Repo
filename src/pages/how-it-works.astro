@@ -10,14 +10,14 @@ const steps = [
   {
     title: 'Look',
     what: 'We visit, see the problem running, and talk to the operators and maintenance people who live with it. We take measurements, photos, and any records you have.',
-    get: "A clear statement of the problem, and a straight answer on whether we're the right fit.",
+    get: "A clear statement of the problem, and a straight answer on whether we’re the right fit.",
     yours: 'An hour or two on the floor with the people who know the job.',
   },
   {
     title: 'Scope',
     what: 'We write down what will be designed and built, what it has to do, what it costs, and when it will be done.',
     get: 'A written scope, price and schedule, before any design work starts.',
-    yours: "Read it, ask questions, and sign off when it's right.",
+    yours: "Read it, ask questions, and sign off when it’s right.",
   },
   {
     title: 'Design',
@@ -41,60 +41,49 @@ const measureSteps = ['Baseline', 'Rank by payback', 'Fix', 'Measure again'];
   breadcrumb={[['How we work', '/how-it-works']]}
 >
   <Header />
-  <main>
+  <main id="main">
     <PageHero
-      eyebrow="How we work"
       title="No surprises between the first visit and a running machine."
-      lead="Every project goes through the same four steps, whether it's one fixture or a full machine. You know what you're getting and what it costs before design starts."
+      lead="Every project goes through the same four steps, whether it’s one fixture or a full machine. You know what you’re getting and what it costs before design starts."
     />
 
-    <section class="band-dark" style="padding-block:clamp(64px,7vw,104px);">
-      <div class="wrap" style="display:flex;flex-direction:column;gap:24px;">
-        {steps.map((s, i) => (
-          <article class="cells" data-reveal style="border-radius:3px;background:var(--color-steel-900);">
-            <div style="flex:0 1 260px;min-width:0;padding:28px;background:var(--color-ink);display:flex;flex-direction:column;gap:10px;">
-              <span class="label">Step {String(i + 1).padStart(2, '0')}</span>
-              <h2 class="display" style="font-size:40px;line-height:1;">{s.title}</h2>
-            </div>
-            <div style="flex:2 1 380px;min-width:0;padding:28px;">
-              <h3 class="label-muted" style="margin:0 0 10px;font-weight:500;">What happens</h3>
-              <p style="margin:0;">{s.what}</p>
-            </div>
-            <div style="flex:1 1 240px;min-width:0;padding:28px;">
-              <h3 class="label" style="margin:0 0 10px;font-weight:500;">You get</h3>
-              <p style="margin:0;color:var(--text);font-weight:500;">{s.get}</p>
-            </div>
-            <div style="flex:1 1 240px;min-width:0;padding:28px;">
-              <h3 class="label-muted" style="margin:0 0 10px;font-weight:500;">Your part</h3>
-              <p style="margin:0;">{s.yours}</p>
-            </div>
-          </article>
-        ))}
+    <section class="section section--first" aria-label="The four steps">
+      <div class="container">
+        <ol class="board">
+          {steps.map((s) => (
+            <li>
+              <div class="board__step"><h2>{s.title}</h2></div>
+              <div class="board__cell"><h3>What happens</h3><p>{s.what}</p></div>
+              <div class="board__cell is-get"><h3>You get</h3><p>{s.get}</p></div>
+              <div class="board__cell"><h3>Your part</h3><p>{s.yours}</p></div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
 
-    <section id="measure" class="band-steel" style="padding-block:clamp(64px,7vw,104px);">
-      <div class="wrap" style="display:flex;flex-wrap:wrap;gap:48px 64px;align-items:center;">
-        <div data-reveal style="flex:1 1 480px;min-width:0;">
-          <div class="label" style="margin-bottom:14px;">When the right fix isn't obvious</div>
-          <h2 class="display h2-sm">Measure first, then fix what pays.</h2>
-          <p style="margin:18px 0 0;font-size:18px;">Some projects need numbers before anyone spends money. Then we start with a Productivity Assessment: a baseline of where hours, scrap and downtime go, a payback estimate for each possible fix, and the same measurement again afterwards to check the result.</p>
-          <ol style="list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px;">
-            {measureSteps.map((m, i) => (
-              <li class="label-text" style="font-weight:400;border:1.5px solid var(--frame);padding:8px 12px;border-radius:3px;">{i + 1} · {m}</li>
-            ))}
-          </ol>
-          <a href="/services#assessment" class="link" style="display:inline-block;margin-top:28px;">About the Productivity Assessment →</a>
-        </div>
-        <div style="flex:1 1 460px;min-width:0;">
-          <ExampleChart />
+    <section id="measure" class="section section--l">
+      <div class="container">
+        <div class="qa cols">
+          <div class="close__head">
+            <h2>Measure first, then fix what pays.</h2>
+            <p class="lead">When the right fix isn’t obvious.</p>
+            <p>Some projects need numbers before anyone spends money. Then we start with a Productivity Assessment: a baseline of where hours, scrap and downtime go, a payback estimate for each possible fix, and the same measurement again afterwards to check the result.</p>
+            <ol class="measure-steps">
+              {measureSteps.map((m) => <li>{m}</li>)}
+            </ol>
+            <a href="/services#assessment" class="link">About the Productivity Assessment</a>
+          </div>
+          <div class="measure__chart">
+            <ExampleChart />
+          </div>
         </div>
       </div>
     </section>
 
     <ContactCta
       title="Step one is a walk of your floor."
-      copy="Tell us what's going on and we'll set up a visit. We reply within one business day."
+      copy="Tell us what’s going on and we’ll set up a visit. We reply within one business day."
       phone
       email={false}
     />

@@ -1,7 +1,6 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import { render } from 'astro:content';
-import { ArrowLeft } from '@lucide/astro';
 import Base from '../../layouts/Base.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
@@ -23,22 +22,22 @@ const { title, description, industry, draft } = entry.data;
   noindex={draft}
 >
   <Header />
-  <main>
+  <main id="main">
     <article>
-      <header class="band-dark blueprint" style="border-bottom:1.5px solid var(--frame);">
-        <div class="wrap" style="max-width:880px;padding-block:clamp(56px,7vw,96px);">
-          <a href="/case-studies" class="nav-link" style="display:inline-flex;align-items:center;gap:8px;font-size:14px;margin-bottom:26px;"><ArrowLeft size={16} stroke-width={1.75} aria-hidden="true" /> Case studies</a>
-          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:20px;">
-            <span class="label">{industry ?? 'Case study'}</span>
-            {draft && <span class="pill">Draft · not published</span>}
+      <header class="article-head">
+        <div class="container">
+          <a href="/case-studies" class="back">Case studies</a>
+          <div class="article-meta">
+            <span class="kind">{industry ?? 'Case study'}</span>
+            {draft && <span class="pill">Draft, not published</span>}
           </div>
-          <h1 class="display" style="font-size:clamp(2.25rem,1.6rem + 2.4vw,3.5rem);line-height:1.05;">{title}</h1>
-          <p class="lead" style="margin-top:24px;">{description}</p>
+          <h1 class="display-s">{title}</h1>
+          <p class="lead" style="margin-top:var(--space-lg);">{description}</p>
         </div>
       </header>
 
-      <div class="band-dark">
-        <div class="wrap prose-article" style="max-width:880px;padding-block:clamp(56px,7vw,96px);">
+      <div class="article-body">
+        <div class="container prose-article">
           <Content />
         </div>
       </div>

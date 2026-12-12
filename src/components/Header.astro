@@ -1,5 +1,7 @@
 ---
-import { Menu } from '@lucide/astro';
+// Masthead: the links on the left, the wordmark large in the centre, the one
+// action on the right, a 2px rule under it. Under 76rem the links fold into
+// a menu.
 import { getCaseStudies } from '../data/content';
 
 // Case Studies joins the nav on its own once the first one is published.
@@ -17,24 +19,25 @@ const links = [
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const isActive = (href: string) => !href.includes('#') && (path === href || path.startsWith(`${href}/`));
 ---
-<header class="band-dark" style="position:sticky;top:0;z-index:50;background:rgb(22 24 27 / 0.94);backdrop-filter:blur(10px);border-bottom:1.5px solid var(--frame);">
-  <div class="wrap" style="height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px;">
-    <a href="/" aria-label="Frontier MFG home" class="wordmark" style="font-size:22px;">FRONTIER<span>MFG</span></a>
-    <nav class="nav-desktop" aria-label="Main">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="container mast__bar">
+    <nav class="mast__links" aria-label="Main">
       {links.map((l) => (
-        <a href={l.href} class="nav-link" aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a>
+        <a href={l.href} class="mast__link" aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a>
       ))}
-      <a href="/contact" class="btn btn-primary btn-sm">Start a project</a>
     </nav>
-    <button id="menu-btn" class="menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
-      <Menu size={22} stroke-width={1.75} aria-hidden="true" />
-    </button>
+    <a href="/" aria-label="Frontier MFG home" class="wordmark mast__mark">FRONTIER<span>MFG</span></a>
+    <div class="mast__end">
+      <a href="/contact" class="btn btn--s">Start a project</a>
+    </div>
+    <button id="menu-btn" class="mast__menu" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
   </div>
-  <nav id="mobile-menu" class="nav-mobile" aria-label="Main">
+  <nav id="mobile-menu" class="mast__drawer" aria-label="Main">
     {links.map((l) => (
-      <a href={l.href} class="nav-row" aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a>
+      <a href={l.href} class="mast__row" aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a>
     ))}
-    <a href="/contact" class="btn btn-primary" style="margin-top:16px;">Start a project</a>
+    <a href="/contact" class="btn btn--primary">Start a project</a>
   </nav>
 </header>
 

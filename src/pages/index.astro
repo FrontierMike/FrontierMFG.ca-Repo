@@ -1,11 +1,9 @@
 ---
-import { ArrowRight } from '@lucide/astro';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SectionHead from '../components/SectionHead.astro';
-import ServiceIcon from '../components/ServiceIcon.astro';
 import ClampDrawing from '../components/ClampDrawing.astro';
 import ContactCta from '../components/ContactCta.astro';
 import { services } from '../data/site';
@@ -17,11 +15,11 @@ const credentials = [
   { label: 'On the floor', value: 'In the trades since 2011' },
 ];
 
-// Projects from Mike's career before Frontier. Client names are withheld, and
+// Projects from Mike’s career before Frontier. Client names are withheld, and
 // none of these is presented as a Frontier client.
 const projects = [
   {
-    industry: 'Industrial bakery', kind: 'Troubleshooting', title: "Flour silos that wouldn't feed",
+    industry: 'Industrial bakery', kind: 'Troubleshooting', title: "Flour silos that wouldn’t feed",
     rows: [
       ['Problem', 'Two 70,000 lb outdoor silos ratholed on extra-fine pastry flour. Staff freed them with rubber sledgehammers.'],
       ['Fix', 'Traced it to a cone angle too shallow for the flour. Specified food-safe stainless fluidizers on a timer, four per silo, and drew up the install.'],
@@ -32,7 +30,7 @@ const projects = [
     industry: 'Forming machine', kind: 'Pneumatics', title: 'Shuttle valves that kept breaking',
     rows: [
       ['Problem', 'A pneumatic shuttle moving formed parts between stations kept failing and stopping the machine.'],
-      ['Fix', "Found the valve was carrying a side load it wasn't built for, then designed a bushing-guided support rail that took that load off."],
+      ['Fix', "Found the valve was carrying a side load it wasn’t built for, then designed a bushing-guided support rail that took that load off."],
     ],
     result: 'The valves stopped breaking, and the machine went back to making parts.',
   },
@@ -42,20 +40,20 @@ const projects = [
       ['Job', 'Load and unload several stations of a tube bending machine with a single robot.'],
       ['Fix', 'A UR10e cobot on a ballscrew-driven gantry as a seventh axis. Reach study, cell layout and teach-pendant programming.'],
     ],
-    result: "Programmed and commissioned on the customer's machine.",
+    result: "Programmed and commissioned on the customer’s machine.",
   },
   {
     industry: 'Field failure', kind: 'Root cause', title: 'Why a valve stuck in service',
     rows: [
-      ['Problem', "Valves were sticking in a customer's system, and the part was getting the blame."],
+      ['Problem', "Valves were sticking in a customer’s system, and the part was getting the blame."],
       ['Fix', 'Electrical and mechanical tests, a review of duty cycle, temperature and controls, microscope inspection, then electron-microscope analysis of the residue.'],
     ],
-    result: "Contamination was the root cause, and the investigation moved to the customer's system.",
+    result: "Contamination was the root cause, and the investigation moved to the customer’s system.",
   },
 ];
 
 const alsoList = [
-  "Pneumatic door damper for a cooling machine; passed the customer's factory acceptance test",
+  "Pneumatic door damper for a cooling machine; passed the customer’s factory acceptance test",
   'Lightweight suction heads for a high-speed packaging machine',
   'Compressor test bench: pneumatic circuit, control enclosure and test programs',
   'Custom machinery and material handling for the lumber industry',
@@ -70,153 +68,164 @@ const steps = [
 ---
 <Base>
   <Header />
-  <main>
+  <main id="main">
 
-    <!-- Hero -->
-    <section class="band-dark blueprint" style="border-bottom:1.5px solid var(--frame);">
-      <div class="wrap" style="padding-block:clamp(56px,7vw,104px);display:flex;flex-wrap:wrap;align-items:center;gap:56px;">
-        <div style="flex:1 1 520px;min-width:0;">
-          <div class="label" style="margin-bottom:22px;">Frontier Manufacturing Services · Surrey, BC</div>
-          <h1 class="display h1-home">Machines, fixtures and fixes for BC manufacturers.</h1>
-          <p class="lead" style="margin:26px 0 34px;max-width:560px;">Custom machine design, pneumatics and hydraulics, automation and process improvement, from a designer who spent a decade welding, machining and doing millwright work first.</p>
-          <div style="display:flex;flex-wrap:wrap;gap:14px;">
-            <a href="/contact" class="btn btn-primary">Start a project <ArrowRight class="arrow" size={18} stroke-width={2} aria-hidden="true" /></a>
-            <a href="/services" class="btn btn-secondary">See what we do</a>
+    <!-- Hero: a drawing sheet, zoned like the drawing it holds -->
+    <section class="poster" aria-labelledby="hero-title">
+      <div class="sheet">
+        <ol class="sheet__zones sheet__zones--x" aria-hidden="true"><li>1</li><li>2</li><li>3</li><li>4</li></ol>
+        <ol class="sheet__zones sheet__zones--y" aria-hidden="true"><li>A</li><li>B</li><li>C</li></ol>
+        <div class="sheet__inner">
+          <div class="poster__grid">
+            <div class="poster__text">
+              <h1 id="hero-title">Machines, fixtures and fixes for BC manufacturers.</h1>
+              <p class="lead">Custom machine design, pneumatics and hydraulics, automation and process improvement, from a designer who spent a decade welding, machining and doing millwright work first.</p>
+              <div class="actions">
+                <a href="/contact" class="btn btn--primary">Start a project</a>
+                <a href="/services" class="btn">See what we do</a>
+              </div>
+            </div>
+            <figure class="poster__drawing">
+              <ClampDrawing />
+            </figure>
           </div>
-          <ul class="cells" style="margin-top:44px;background:var(--surface);">
-            {credentials.map((c) => (
-              <li style="flex:1 1 160px;padding:12px 16px;">
-                <div class="label-muted" style="font-size:10.5px;">{c.label}</div>
-                <div class="strong" style="font-size:15px;">{c.value}</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The work: an index of projects, the first opened as a case -->
+    <section id="work" class="section section--first">
+      <div class="container">
+        <div class="qa">
+          <SectionHead
+            title="What have you fixed?"
+            lead="Problems that got solved. Selected projects from Mike’s career. Client names are withheld."
+          />
+          <ol class="index">
+            {projects.map((p, i) => (
+              <li class="index__item">
+                <details open={i === 0}>
+                  <summary class="index__row">
+                    <span class="index__industry">{p.industry}</span>
+                    <span class="index__kind">{p.kind}</span>
+                    <h3 class="index__title">{p.title}</h3>
+                    <span class="index__toggle" aria-hidden="true"></span>
+                  </summary>
+                  <dl class="index__case">
+                    {p.rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+                    <div class="is-result"><dt>Result</dt><dd>{p.result}</dd></div>
+                  </dl>
+                </details>
+              </li>
+            ))}
+          </ol>
+          <div class="also">
+            <h3>Also</h3>
+            <ul>
+              {alsoList.map((a) => <li>{a}</li>)}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Who: the person you hire -->
+    <section class="section section--l">
+      <div class="container">
+        <div class="qa">
+          <SectionHead title="Who will I work with?" />
+          <div class="cols">
+            <figure class="portrait who__photo">
+              <Image
+                src={mike}
+                alt="Mike Wait, owner of Frontier Manufacturing Services"
+                widths={[528, 1024]}
+                sizes="(min-width: 60rem) 528px, 100vw"
+              />
+            </figure>
+            <div class="who__text">
+              <h3 class="who__name">Mike Wait, B.Eng, EIT</h3>
+              <p>I started welding in 2011 and spent the next decade on the floor in marine, sawmill and structural shops, welding, machining and doing millwright work. Since my mechanical engineering degree at BCIT, I’ve designed custom automated machines, production tooling and fixtures, and high-volume vehicle components.</p>
+              <p class="strong">The trades background means designs get built the way they were drawn.</p>
+              <dl class="status">
+                {credentials.map((c) => <div><dt>{c.label}</dt><dd>{c.value}</dd></div>)}
+              </dl>
+              <a href="/about" class="link">More about Mike</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What the studio does, as a short list -->
+    <section id="services" class="section">
+      <div class="container">
+        <div class="qa">
+          <SectionHead
+            title="What do you work on?"
+            lead="From the first sketch to a machine that runs. Six kinds of work under one roof. Most projects use more than one of them, and one designer stays with yours from start to finish."
+            link={{ href: '/services', label: 'All services in detail' }}
+          />
+          <ul class="rows">
+            {services.map((s) => (
+              <li>
+                <a href={`/services#${s.id}`} class="rows__row">
+                  <h3 class="rows__title">{s.title}</h3>
+                  <p class="rows__text">{s.summary}</p>
+                </a>
               </li>
             ))}
           </ul>
         </div>
-        <div style="flex:1 1 460px;min-width:0;">
-          <ClampDrawing />
+      </div>
+    </section>
+
+    <!-- How a project runs: four plates on one route -->
+    <section class="section section--s">
+      <div class="container">
+        <div class="qa">
+          <SectionHead
+            title="How does a project run?"
+            lead="Four steps, the same every time."
+            link={{ href: '/how-it-works', label: 'How we work, in detail' }}
+          />
+          <ol class="route">
+            {steps.map((s) => (
+              <li>
+                <h3>{s.title}</h3>
+                <p>{s.copy}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>
 
-    <!-- What we do -->
-    <section id="services" class="band-dark section">
-      <div class="wrap">
-        <SectionHead
-          eyebrow="01 / What we do"
-          title="From the first sketch to a machine that runs."
-          lead="Six kinds of work under one roof. Most projects use more than one of them, and one designer stays with yours from start to finish."
-          link={{ href: '/services', label: 'All services in detail' }}
-        />
-        <div style="display:flex;flex-wrap:wrap;gap:20px;">
-          {services.map((s, i) => (
-            <a href={`/services#${s.id}`} class="card card-link" data-reveal style={`--reveal-delay:${(i % 3) * 70}ms;flex:1 1 340px;min-width:0;gap:14px;padding:26px 26px 24px;`}>
-              <div style="display:flex;justify-content:space-between;align-items:center;color:var(--accent-text);">
-                <ServiceIcon id={s.id} />
-                <span class="label-muted">{String(i + 1).padStart(2, '0')}</span>
-              </div>
-              <h3 class="h3">{s.title}</h3>
-              <p style="margin:0;font-size:15.5px;">{s.summary}</p>
-            </a>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- Projects -->
-    <section id="work" class="band-steel section">
-      <div class="wrap">
-        <SectionHead
-          eyebrow="02 / From the floor"
-          title="Problems that got solved."
-          lead="Selected projects from Mike's career. Client names are withheld."
-        />
-        <div style="display:flex;flex-wrap:wrap;gap:20px;">
-          {projects.map((p, i) => (
-            <article class="card" data-reveal style={`--reveal-delay:${(i % 2) * 70}ms;flex:1 1 520px;min-width:0;`}>
-              <div class="card-strip"><span class="label">{p.industry}</span><span class="label-muted" style="color:var(--text-body);">{p.kind}</span></div>
-              <div style="padding:24px 24px 26px;">
-                <h3 class="h3" style="font-size:26px;line-height:1.12;margin-bottom:18px;">{p.title}</h3>
-                <dl class="facts">
-                  {p.rows.map(([k, v]) => <div><dt class="label-muted">{k}</dt><dd>{v}</dd></div>)}
-                  <div><dt class="label">Result</dt><dd class="strong">{p.result}</dd></div>
-                </dl>
-              </div>
-            </article>
-          ))}
-        </div>
-        <div style="margin-top:28px;border-top:1px solid var(--line);padding-top:20px;display:flex;flex-wrap:wrap;gap:10px 40px;font-size:15px;">
-          <span class="label-muted" style="flex:0 0 auto;padding-top:2px;">Also</span>
-          <ul style="flex:1 1 600px;margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 32px;">
-            {alsoList.map((a) => <li style="flex:1 1 320px;">— {a}</li>)}
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- How we work -->
-    <section class="band-dark section">
-      <div class="wrap">
-        <SectionHead
-          eyebrow="03 / How we work"
-          title="Four steps, the same every time."
-          gap={44}
-          link={{ href: '/how-it-works', label: 'How we work, in detail' }}
-        />
-        <ol class="cells" data-reveal>
-          {steps.map((s) => (
-            <li style="flex:1 1 260px;padding:26px;">
-              <div class="label">Step {s.n}</div>
-              <h3 class="h3" style="margin:10px 0 8px;">{s.title}</h3>
-              <p style="margin:0;font-size:15.5px;">{s.copy}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-
-    <!-- Productivity Assessment -->
-    <section class="band-steel blueprint" style="padding-block:clamp(64px,7vw,104px);">
-      <div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;gap:48px;">
-        <div data-reveal style="flex:1 1 520px;min-width:0;">
-          <div class="label" style="margin-bottom:14px;">Not sure where to start?</div>
-          <h2 class="display h2-sm">Book a Productivity Assessment.</h2>
-          <p style="margin:18px 0 30px;font-size:18px;max-width:560px;">A short on-site audit. We walk your floor, go through your production counts, downtime and scrap, and rank the possible fixes by payback, before you spend on any of them.</p>
-          <div style="display:flex;flex-wrap:wrap;gap:14px;">
-            <a href="/services#assessment" class="btn btn-primary">About the assessment <ArrowRight class="arrow" size={18} stroke-width={2} aria-hidden="true" /></a>
-            <a href="/payback-calculator" class="btn btn-secondary">Open the payback calculator</a>
+    <!-- The assessment: the payback formula as a sign -->
+    <section class="section section--l">
+      <div class="container">
+        <div class="qa cols">
+          <div class="close__head">
+            <h2>Not sure where to start?</h2>
+            <p class="display-s">Book a Productivity Assessment.</p>
+            <p>A short on-site audit. We walk your floor, go through your production counts, downtime and scrap, and rank the possible fixes by payback, before you spend on any of them.</p>
+            <div class="actions">
+              <a href="/services#assessment" class="btn btn--primary">About the assessment</a>
+              <a href="/payback-calculator" class="btn">Open the payback calculator</a>
+            </div>
           </div>
-        </div>
-        <div data-reveal style="flex:1 1 380px;min-width:0;border:1.5px solid var(--line-strong);border-top:4px solid var(--color-safety);padding:28px;background:var(--color-ink);">
-          <div class="label-muted" style="margin-bottom:14px;">The basic formula</div>
-          <div class="mono" style="font-size:20px;line-height:1.5;color:var(--text);font-weight:500;">Payback (months) =<br />project cost ÷ monthly savings</div>
-          <p style="margin:18px 0 0;font-size:15px;border-top:1px solid var(--line);padding-top:16px;">Savings come from labour, scrap and downtime. Downtime only counts on the machine that limits your output.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- About teaser -->
-    <section class="band-dark section">
-      <div class="wrap" style="display:flex;flex-wrap:wrap;gap:56px;align-items:center;">
-        <Image
-          src={mike}
-          alt="Mike Wait, owner of Frontier Manufacturing Services"
-          widths={[460, 920]}
-          sizes="(min-width: 900px) 460px, 100vw"
-          style="display:block;flex:1 1 340px;min-width:0;max-width:460px;width:100%;height:auto;aspect-ratio:4 / 5;object-fit:cover;object-position:50% 30%;background:#0B0B0C;border:1.5px solid var(--frame);"
-        />
-        <div data-reveal style="flex:1 1 520px;min-width:0;">
-          <div class="label" style="margin-bottom:14px;">04 / Who you'll work with</div>
-          <h2 class="display h2">Mike Wait, B.Eng, EIT</h2>
-          <p style="margin:20px 0 0;font-size:18px;">I started welding in 2011 and spent the next decade on the floor in marine, sawmill and structural shops, welding, machining and doing millwright work. Since my mechanical engineering degree at BCIT, I've designed custom automated machines, production tooling and fixtures, and high-volume vehicle components.</p>
-          <p class="strong" style="margin:16px 0 0;font-size:18px;">The trades background means designs get built the way they were drawn.</p>
-          <a href="/about" class="link" style="display:inline-block;margin-top:26px;">More about Mike →</a>
+          <div class="close__end plate">
+            <span class="small">The basic formula</span>
+            <p class="plate__figure">Payback (months) =<br />project cost &divide; monthly savings</p>
+            <p class="plate__note">Savings come from labour, scrap and downtime. Downtime only counts on the machine that limits your output.</p>
+          </div>
         </div>
       </div>
     </section>
 
     <ContactCta
       title="Have a machine, fixture or process problem?"
-      copy="Tell us what's going on. We reply within one business day."
+      copy="Tell us what’s going on. We reply within one business day."
       phone
     />
   </main>

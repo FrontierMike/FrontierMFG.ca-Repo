@@ -3,45 +3,45 @@
 // info@frontiermfg.ca via Resend and logs a row to the Notion Leads database.
 //
 // The field names (company-website, first-name, last-name, email, company,
-// service, message) are the Worker's contract — don't rename them without
+// service, message) are the Worker’s contract — don’t rename them without
 // changing the Worker. Dropdown options live in src/data/site.ts.
 import { serviceOptions } from '../data/site';
 ---
-<form id="contact-form" class="card" style="padding:clamp(22px,3vw,32px);">
-  <div class="label-muted" style="display:flex;align-items:center;gap:9px;margin-bottom:22px;"><span aria-hidden="true" style="display:inline-block;width:7px;height:7px;border-radius:100px;background:var(--color-ok);"></span> We reply within one business day</div>
+<form id="contact-form" class="form well">
+  <p class="small">We reply within one business day</p>
   <input type="text" name="company-website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;" />
-  <div style="display:flex;flex-wrap:wrap;gap:14px;margin-bottom:14px;">
-    <div style="flex:1 1 140px;">
-      <label for="cf-first" class="form-label">First name</label>
-      <input id="cf-first" name="first-name" type="text" required class="input-dark" />
+  <div class="form__pair">
+    <div class="field">
+      <label for="cf-first">First name</label>
+      <input id="cf-first" name="first-name" type="text" autocomplete="given-name" required class="input" />
     </div>
-    <div style="flex:1 1 140px;">
-      <label for="cf-last" class="form-label">Last name</label>
-      <input id="cf-last" name="last-name" type="text" required class="input-dark" />
-    </div>
-  </div>
-  <div style="display:flex;flex-wrap:wrap;gap:14px;margin-bottom:14px;">
-    <div style="flex:1 1 140px;">
-      <label for="cf-email" class="form-label">Email</label>
-      <input id="cf-email" name="email" type="email" required class="input-dark" />
-    </div>
-    <div style="flex:1 1 140px;">
-      <label for="cf-company" class="form-label">Company</label>
-      <input id="cf-company" name="company" type="text" class="input-dark" />
+    <div class="field">
+      <label for="cf-last">Last name</label>
+      <input id="cf-last" name="last-name" type="text" autocomplete="family-name" required class="input" />
     </div>
   </div>
-  <div style="margin-bottom:14px;">
-    <label for="cf-service" class="form-label">Service of interest</label>
-    <select id="cf-service" name="service" class="input-dark">
+  <div class="form__pair">
+    <div class="field">
+      <label for="cf-email">Email</label>
+      <input id="cf-email" name="email" type="email" autocomplete="email" required class="input" />
+    </div>
+    <div class="field">
+      <label for="cf-company">Company</label>
+      <input id="cf-company" name="company" type="text" autocomplete="organization" class="input" />
+    </div>
+  </div>
+  <div class="field">
+    <label for="cf-service">Service of interest</label>
+    <select id="cf-service" name="service" class="input">
       {serviceOptions.map((o) => <option>{o}</option>)}
     </select>
   </div>
-  <div style="margin-bottom:20px;">
-    <label for="cf-message" class="form-label">Message</label>
-    <textarea id="cf-message" name="message" rows="4" required class="input-dark" style="resize:vertical;" placeholder="What's the machine, part or process, and what's going wrong?"></textarea>
+  <div class="field">
+    <label for="cf-message">Message</label>
+    <textarea id="cf-message" name="message" rows="4" required class="input" placeholder="What’s the machine, part or process, and what’s going wrong?"></textarea>
   </div>
-  <button type="submit" class="btn btn-primary" style="width:100%;">Send request</button>
-  <p id="contact-status" style="margin:16px 0 0;font-size:14px;text-align:center;display:none;"></p>
+  <button type="submit" class="btn btn--primary btn--block">Send request</button>
+  <p id="contact-status" class="form__status" aria-live="polite" style="display:none;"></p>
 </form>
 
 <script>
@@ -64,7 +64,7 @@ import { serviceOptions } from '../data/site';
       });
       const out = await res.json();
       if (out.ok) {
-        show("Thanks — we'll be in touch within one business day.", true);
+        show("Thanks. We’ll be in touch within one business day.", true);
         form.reset();
       } else {
         show(out.error || 'Could not send your message. Please email info@frontiermfg.ca directly.', false);

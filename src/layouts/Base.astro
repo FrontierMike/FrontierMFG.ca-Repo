@@ -23,7 +23,7 @@ interface Props {
 const {
   title = `Machine Design, Fixtures & Automation for BC Manufacturers — ${business.name}`,
   description = 'Custom machines, jigs and fixtures, pneumatic and hydraulic design, automation and process improvement for BC manufacturers. Based in Surrey, BC.',
-  themeColor = '#16181B',
+  themeColor = '#0B0E13',
   image = '/og-image.png',
   noindex = false,
   schema = [],
@@ -91,10 +91,9 @@ const graph = [
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
-    <!-- Preload only what the first screen needs: headings and body text. -->
+    <!-- Both faces are on the first screen: Chivo Mono for all text, Archivo for the wordmark. -->
+    <Font cssVariable="--font-chivo-mono" preload />
     <Font cssVariable="--font-archivo" preload />
-    <Font cssVariable="--font-plex-sans" preload={[{ weight: 400 }]} />
-    <Font cssVariable="--font-plex-mono" />
 
     <script type="application/ld+json" is:inline set:html={ldJson(graph)} />
   </head>

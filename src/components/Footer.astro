@@ -1,7 +1,7 @@
 ---
-// Footer drawn as a drawing title block: wordmark, links, and the name /
-// address / phone that matches the contact page and the LocalBusiness schema
-// exactly (see src/data/site.ts).
+// Statement footer: one closing sentence set large, then the wordmark, the
+// links, and the name / address / phone that matches the contact page and the
+// LocalBusiness schema exactly (see src/data/site.ts).
 import { business, telHref } from '../data/site';
 
 const year = new Date().getFullYear();
@@ -16,25 +16,27 @@ const links = [
   { href: '/contact', label: 'Contact' },
 ];
 ---
-<footer class="band-dark" style="padding-bottom:40px;">
-  <div class="wrap">
-    <div class="cells" style="background:transparent;border-color:var(--line-strong);">
-      <div style="flex:2 1 300px;padding:20px 22px;">
-        <a href="/" class="wordmark" style="font-size:20px;">FRONTIER<span>MFG</span></a>
-        <p class="label-muted" style="margin:10px 0 0;font-size:11px;">{business.legalName} · {business.locality}, {business.region}</p>
+<footer class="foot">
+  <div class="container">
+    <p class="foot__statement">You get designs that have been checked against the shop floor, from someone who can also pick up the welder.</p>
+    <div class="cols foot__grid">
+      <div class="foot__brand">
+        <a href="/" class="wordmark">FRONTIER<span>MFG</span></a>
+        <p class="small">{business.legalName}<br />{business.locality}, {business.region}</p>
       </div>
-      <nav aria-label="Footer" style="flex:3 1 420px;padding:20px 22px;display:flex;flex-wrap:wrap;align-content:center;gap:8px 28px;">
-        {links.map((l) => <a href={l.href} class="nav-link" style="color:var(--text);">{l.label}</a>)}
+      <nav class="foot__links" aria-label="Footer">
+        {links.map((l) => <a href={l.href}>{l.label}</a>)}
       </nav>
-      <address class="mono" style="flex:2 1 260px;padding:20px 22px;font-style:normal;font-size:13px;line-height:1.8;">
-        <a href={`mailto:${business.email}`} class="nav-link" style="font-size:13px;padding:0;color:var(--text);">{business.email}</a>
-        {business.phone && <><br /><a href={telHref} class="nav-link" style="font-size:13px;padding:0;color:var(--text);">{business.phone}</a></>}
-        <br /><span class="muted">Metro Vancouver &amp; the Fraser Valley</span>
+      <address class="foot__addr">
+        <a href={`mailto:${business.email}`}>{business.email}</a>
+        {business.phone && <a href={telHref}>{business.phone}</a>}
+        <span class="small">Metro Vancouver &amp; the Fraser Valley</span>
       </address>
     </div>
-    <div class="label-muted" style="margin-top:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:11px;">
-      <span>© {year} {business.legalName}</span>
-      <span>{business.locality}, {business.regionName} · Rev A</span>
+    <div class="foot__legal small">
+      <span>&copy; {year} {business.legalName}</span>
+      <span>{business.locality}, {business.regionName}</span>
+      <span>Rev A</span>
     </div>
   </div>
 </footer>

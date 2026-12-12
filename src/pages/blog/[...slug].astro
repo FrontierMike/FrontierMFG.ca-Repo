@@ -1,7 +1,6 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import { render } from 'astro:content';
-import { ArrowLeft } from '@lucide/astro';
 import Base from '../../layouts/Base.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
@@ -37,30 +36,30 @@ const articleSchema = [{
   noindex={draft}
 >
   <Header />
-  <main>
+  <main id="main">
     <article>
-      <header class="band-dark blueprint" style="border-bottom:1.5px solid var(--frame);">
-        <div class="wrap" style="max-width:928px;padding-block:clamp(56px,7vw,96px);">
-          <a href="/blog" class="nav-link" style="display:inline-flex;align-items:center;gap:8px;font-size:14px;margin-bottom:26px;"><ArrowLeft size={16} stroke-width={1.75} aria-hidden="true" /> Blog</a>
-          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:20px;">
-            <span class="label">{topicLabel(topic)}</span>
-            <span class="label-muted">{dateFmt.format(pubDate)}</span>
-            {draft && <span class="pill">Draft · not published</span>}
+      <header class="article-head">
+        <div class="container">
+          <a href="/blog" class="back">Blog</a>
+          <div class="article-meta">
+            <span class="kind">{topicLabel(topic)}</span>
+            <span class="small">{dateFmt.format(pubDate)}</span>
+            {draft && <span class="pill">Draft, not published</span>}
           </div>
-          <h1 class="display" style="font-size:clamp(2.25rem,1.6rem + 2.4vw,3.5rem);line-height:1.05;">{title}</h1>
-          <p class="lead" style="margin-top:24px;">{description}</p>
+          <h1 class="display-s">{title}</h1>
+          <p class="lead" style="margin-top:var(--space-lg);">{description}</p>
         </div>
       </header>
 
-      <div class="band-dark">
-        <div class="wrap prose-article" style="max-width:928px;padding-block:clamp(56px,7vw,96px);">
+      <div class="article-body">
+        <div class="container prose-article">
           <Content />
         </div>
       </div>
     </article>
 
     <ContactCta>
-      <p style="font-size:15.5px;margin:24px 0 0;">Want a rough payback number first? <a href="/payback-calculator" class="link">Try the payback calculator</a></p>
+      <p>Want a rough payback number first? <a href="/payback-calculator" class="link">Try the payback calculator</a></p>
     </ContactCta>
   </main>
   <Footer />

@@ -1,21 +1,21 @@
 ---
-// Inner-page hero on the drafting grid: eyebrow, H1, lead, and anything in
-// the default slot under it (buttons, jump links).
+// Inner-page head (a Banner): the H1, its one line, and anything in the
+// default slot under it (jump links). `eyebrow` is accepted for older callers
+// and no longer rendered: the masthead already marks the current page.
 interface Props {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   lead?: string;
-  /** Max width of the H1, in px. */
+  /** Kept for older callers; the head’s measure is set in CSS. */
   titleWidth?: number;
 }
-const { eyebrow, title, lead, titleWidth = 1000 } = Astro.props;
+const { title, lead } = Astro.props;
 const hasSlot = Astro.slots.has('default');
 ---
-<section class="band-dark blueprint" style="border-bottom:1.5px solid var(--frame);">
-  <div class="wrap" style="padding-block:clamp(56px,6vw,96px);">
-    <div class="label" style="margin-bottom:20px;">{eyebrow}</div>
-    <h1 class="display h1" style={`max-width:${titleWidth}px;`}>{title}</h1>
-    {lead && <p class="lead" style={`max-width:700px;margin-top:24px;${hasSlot ? 'margin-bottom:36px;' : ''}`}>{lead}</p>}
-    {hasSlot && <div style={lead ? '' : 'margin-top:32px;'}><slot /></div>}
+<section class="banner">
+  <div class="container banner__grid">
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+    {hasSlot && <div class="banner__slot"><slot /></div>}
   </div>
 </section>
