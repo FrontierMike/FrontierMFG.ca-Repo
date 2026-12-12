@@ -1,0 +1,36 @@
+---
+// Closing call to action: "Start a project". Ends every page except Contact.
+// The phone and email buttons are optional; anything in the default slot
+// renders under the copy.
+import { ArrowRight } from '@lucide/astro';
+import { business, telHref } from '../data/site';
+
+interface Props {
+  title?: string;
+  copy?: string;
+  phone?: boolean;
+  email?: boolean;
+}
+const {
+  title = "Let's look at it together.",
+  copy = 'Send me a few lines about the machine, part or process. I reply within one business day.',
+  phone = false,
+  email = true,
+} = Astro.props;
+---
+<section class="band-dark">
+  <div class="hazard" aria-hidden="true"></div>
+  <div class="wrap" style="padding-block:clamp(72px,8vw,112px);display:flex;flex-wrap:wrap;gap:40px;align-items:flex-end;justify-content:space-between;">
+    <div data-reveal style="flex:1 1 520px;min-width:0;max-width:760px;">
+      <div class="label" style="margin-bottom:16px;">Next step</div>
+      <h2 class="display" style="font-size:clamp(2.25rem,1.6rem + 2.2vw,3.625rem);line-height:1.02;">{title}</h2>
+      <p class="lead" style="margin-top:20px;font-size:19px;">{copy}</p>
+      <slot />
+    </div>
+    <div style="flex:0 1 380px;display:flex;flex-direction:column;gap:12px;">
+      <a href="/contact" class="btn btn-primary btn-lg">Start a project <ArrowRight class="arrow" size={18} stroke-width={2} aria-hidden="true" /></a>
+      {phone && business.phone && <a href={telHref} class="btn btn-secondary btn-mono">{business.phone}</a>}
+      {email && <a href={`mailto:${business.email}`} class="btn btn-secondary btn-mono">{business.email}</a>}
+    </div>
+  </div>
+</section>

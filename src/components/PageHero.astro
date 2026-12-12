@@ -1,26 +1,21 @@
 ---
-// Inner-page hero: dark band on the blueprint grid, eyebrow, H1, a dimension
-// line under it, lead, and optional buttons (default slot).
-import DimensionLine from './DimensionLine.astro';
-
+// Inner-page hero on the drafting grid: eyebrow, H1, lead, and anything in
+// the default slot under it (buttons, jump links).
 interface Props {
   eyebrow: string;
   title: string;
   lead?: string;
+  /** Max width of the H1, in px. */
+  titleWidth?: number;
 }
-const { eyebrow, title, lead } = Astro.props;
-const hasButtons = Astro.slots.has('default');
+const { eyebrow, title, lead, titleWidth = 1000 } = Astro.props;
+const hasSlot = Astro.slots.has('default');
 ---
-<!-- TODO: photo — a real shop-floor photo can sit behind this band later,
-     under a dark overlay so the text keeps its contrast. -->
-<section class="band-dark blueprint" style="border-bottom:1px solid var(--line);">
-  <div class="wrap" style="padding-block:clamp(64px,9vw,120px);">
-    <div class="label" style="margin-bottom:22px;">{eyebrow}</div>
-    <div style="display:inline-block;max-width:960px;">
-      <h1 class="display h1">{title}</h1>
-      <DimensionLine class="mt-6" />
-    </div>
-    {lead && <p class="lead" style={`max-width:660px;margin-top:26px;${hasButtons ? 'margin-bottom:34px;' : ''}`}>{lead}</p>}
-    {hasButtons && <div style="display:flex;flex-wrap:wrap;gap:14px;"><slot /></div>}
+<section class="band-dark blueprint" style="border-bottom:1.5px solid var(--frame);">
+  <div class="wrap" style="padding-block:clamp(56px,6vw,96px);">
+    <div class="label" style="margin-bottom:20px;">{eyebrow}</div>
+    <h1 class="display h1" style={`max-width:${titleWidth}px;`}>{title}</h1>
+    {lead && <p class="lead" style={`max-width:700px;margin-top:24px;${hasSlot ? 'margin-bottom:36px;' : ''}`}>{lead}</p>}
+    {hasSlot && <div style={lead ? '' : 'margin-top:32px;'}><slot /></div>}
   </div>
 </section>

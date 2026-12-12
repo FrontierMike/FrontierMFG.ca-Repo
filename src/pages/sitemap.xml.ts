@@ -11,14 +11,14 @@ import { getCollection } from 'astro:content';
 import { abs } from '../data/site';
 import { isPublished } from '../data/content';
 
-const pages = ['/', '/how-it-works', '/services', '/learn', '/payback-calculator', '/about', '/contact'];
+const pages = ['/', '/services', '/how-it-works', '/about', '/blog', '/payback-calculator', '/contact'];
 
 export const GET: APIRoute = async () => {
-  const learn = await getCollection('learn', isPublished);
+  const blog = await getCollection('blog', isPublished);
   const caseStudies = await getCollection('case-studies', isPublished);
   const paths = [
     ...pages,
-    ...learn.map((a) => `/learn/${a.id}`),
+    ...blog.map((a) => `/blog/${a.id}`),
     ...(caseStudies.length > 0 ? ['/case-studies', ...caseStudies.map((c) => `/case-studies/${c.id}`)] : []),
   ];
   const body = `<?xml version="1.0" encoding="UTF-8"?>

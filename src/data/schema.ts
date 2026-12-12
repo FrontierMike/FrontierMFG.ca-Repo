@@ -28,10 +28,10 @@ const people = {
     '@type': 'Person',
     '@id': `${SITE_URL}/#mike-wait`,
     name: 'Mike Wait',
-    jobTitle: 'Founder & Principal Consultant',
+    jobTitle: 'Owner',
     honorificSuffix: 'B.Eng, EIT',
     description:
-      'Automation consultant (B.Eng, EIT) with a hands-on trades background in welding, fabrication, and millwrighting since 2011, a mechanical education from BCIT, and experience designing, building, and commissioning custom automation machines.',
+      'Machine designer and engineer in training (EIT) with a trades background in welding, machining and millwright work since 2011, a mechanical engineering degree from BCIT, and experience designing custom automated machines, robot cells, production tooling and fixtures.',
     alumniOf: { '@type': 'CollegeOrUniversity', name: 'British Columbia Institute of Technology' },
     worksFor: { '@id': ORG_ID },
   },
@@ -59,7 +59,7 @@ export const organizationNode = () =>
     logo: { '@type': 'ImageObject', url: abs('/favicon.svg') },
     image: abs('/og-image.png'),
     description:
-      `Practical automation for small and mid-size manufacturers in British Columbia, based in ${business.locality}: productivity assessments, cobot and robot cells, controls retrofits on older equipment, and machine monitoring.`,
+      `Design and build services for manufacturers in British Columbia, based in ${business.locality}: custom machines and material handling, jigs and fixtures, pneumatic and hydraulic design, automation and robotics, process improvement, and CAD design and drafting.`,
 
     // Where the business is based. One city, deliberately: local search ranks a
     // business against a specific municipality.
@@ -110,7 +110,7 @@ export const organizationNode = () =>
 
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Automation services',
+      name: 'Design and automation services',
       itemListElement: serviceNames.map((name) => ({
         '@type': 'Offer',
         itemOffered: {

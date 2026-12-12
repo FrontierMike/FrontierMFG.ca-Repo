@@ -1,7 +1,7 @@
 ---
 title: How to calculate payback on an automation project
 description: A plain-language walk through the payback math, and the mistakes that make a project look better or worse than it is.
-category: methods
+topic: automation
 pubDate: 2026-10-14
 draft: true
 ---

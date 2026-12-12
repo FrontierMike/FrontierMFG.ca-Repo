@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import PageHero from '../../components/PageHero.astro';
-import BookCta from '../../components/BookCta.astro';
+import ContactCta from '../../components/ContactCta.astro';
 import { getCaseStudies } from '../../data/content';
 
 // While there are no published case studies this page is noindex, and it is
@@ -14,7 +14,7 @@ const empty = caseStudies.length === 0;
 ---
 <Base
   title="Case Studies — Frontier MFG"
-  description="Automation projects for BC manufacturers, measured before and after against the same baseline."
+  description="Projects for BC manufacturers: custom machines, fixtures, pneumatics, automation and process fixes. The problem, the fix, and what changed."
   breadcrumb={[['Case Studies', '/case-studies']]}
   noindex={empty}
 >
@@ -23,11 +23,11 @@ const empty = caseStudies.length === 0;
 
     <PageHero
       eyebrow="Case studies"
-      title="Automation backed by your own numbers."
-      lead="Each project is measured before and after against the same baseline."
+      title="Problems that got solved."
+      lead="Projects for BC manufacturers: the problem, the fix, and what changed."
     />
 
-    <section class="band-light blueprint section">
+    <section class="band-steel section">
       <div class="wrap">
         {empty ? (
           <p style="font-size:17px;line-height:1.6;margin:0;">No case studies published yet.</p>
@@ -49,7 +49,7 @@ const empty = caseStudies.length === 0;
       </div>
     </section>
 
-    <BookCta />
+    <ContactCta />
 
   </main>
   <Footer />

@@ -1,7 +1,7 @@
 ---
 title: Cobots vs. industrial robots for small shops
 description: What separates a cobot (collaborative robot) from an industrial robot, and how to think about which one suits the job.
-category: benefits
+topic: automation
 pubDate: 2026-10-14
 draft: true
 ---

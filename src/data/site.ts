@@ -69,38 +69,53 @@ export const serviceArea = serviceAreaGroups.flatMap((g) => g.cities);
 export const areaShort = 'Vancouver & the Lower Mainland';
 
 /**
- * The four services, in the order they appear on the home page tiles and the
- * Services page. `id` is the anchor on /services (e.g. /services#assessment).
- * The Services page carries the long-form copy; `summary` is the one-liner
- * used on the home page tiles. `title` also feeds the schema's offer catalog.
- * Each service's icon is set in src/components/ServiceIcon.astro.
+ * The six services, in the order they appear on the home page tiles and the
+ * Services page. `id` is the anchor on /services (e.g. /services#fixtures).
+ * `summary` is the home page tile text; the Services page carries the
+ * long-form copy. `title` also feeds the schema's offer catalog. Each
+ * service's icon is drawn in src/components/ServiceIcon.astro.
  */
 export const services = [
   {
-    id: 'assessment',
-    title: 'Productivity Assessment',
-    summary: 'A short on-site audit that ends with a savings and payback estimate.',
+    id: 'machines',
+    title: 'Custom machines & material handling',
+    short: 'Machines & material handling',
+    summary: 'Special-purpose machines, conveyors, part transfers and lift assists, designed from concept through commissioning.',
   },
   {
-    id: 'robot-cells',
-    title: 'Cobot and robot cells',
-    summary: 'Machine tending, pick-and-place, and repetitive manual stations.',
+    id: 'fixtures',
+    title: 'Jigs, fixtures & tooling',
+    short: 'Jigs, fixtures & tooling',
+    summary: 'Welding, assembly and inspection fixtures, production tooling, test rigs, and end-of-arm tooling for robots.',
   },
   {
-    id: 'controls-retrofits',
-    title: 'Controls retrofits',
-    summary: 'New controls for older machines that are still mechanically sound.',
+    id: 'fluid-power',
+    title: 'Pneumatic & hydraulic design',
+    short: 'Pneumatic & hydraulic',
+    summary: 'Circuit layout, component selection, and fixes for systems that keep leaking, sticking or breaking.',
   },
   {
-    id: 'machine-monitoring',
-    title: 'Machine monitoring',
-    summary: 'Running numbers on when each machine runs, stops, and makes parts.',
-    inDevelopment: true,
+    id: 'automation',
+    title: 'Automation, robotics & sensors',
+    short: 'Automation & sensors',
+    summary: 'Cobot cells, machine tending, sensors and machine integration, coordinated with your controls and electrical people.',
+  },
+  {
+    id: 'process',
+    title: 'Process improvement',
+    short: 'Process improvement',
+    summary: 'Lean layouts, setup reduction, scrap and downtime reduction, and troubleshooting recurring failures. Includes the Productivity Assessment.',
+  },
+  {
+    id: 'cad',
+    title: 'CAD design & drafting',
+    short: 'CAD design & drafting',
+    summary: 'SolidWorks models, GD&T drawing packages and BOMs, design-for-manufacturing reviews, and prototype parts.',
   },
 ] as const;
 
 /** Canonical service names for the schema's `hasOfferCatalog`. */
-export const serviceNames = services.map((s) => s.title);
+export const serviceNames = [...services.map((s) => s.title), 'Productivity Assessment'];
 
 /**
  * Options in the contact form's "Service of interest" dropdown. The first one
@@ -111,25 +126,36 @@ export const serviceNames = services.map((s) => s.title);
  * new Notion option automatically, so editing this list is safe.
  */
 export const serviceOptions = [
-  'Productivity Assessment',
-  'Cobot or robot cell',
-  'Controls retrofit',
-  'Machine monitoring',
   'Not sure yet',
+  'Custom machine or material handling',
+  'Jig, fixture or tooling',
+  'Pneumatic or hydraulic design',
+  'Automation, robotics or sensors',
+  'Process improvement',
+  'Productivity Assessment',
+  'CAD design or drafting',
 ] as const;
 
 /** Topics the business is credible on — feeds `knowsAbout` in the schema. */
 export const knowsAbout = [
+  'Machine design',
+  'Special-purpose machinery',
+  'Conveyors and material handling',
+  'Jigs and fixtures',
+  'Production tooling',
+  'Pneumatic systems',
+  'Hydraulic systems',
   'Industrial automation',
   'Collaborative robots (cobots)',
-  'Robot cell integration',
   'Machine tending',
-  'Controls retrofits',
-  'PLC programming',
+  'Sensors and machine integration',
+  'Lean manufacturing',
+  'Setup and changeover reduction',
+  'Scrap reduction',
   'Overall Equipment Effectiveness (OEE)',
-  'Time studies',
-  'Manufacturing productivity',
-  'Machine monitoring',
+  'CAD design and drafting',
+  'SolidWorks',
+  'GD&T',
   'Welding and fabrication',
   'Millwrighting',
 ] as const;

@@ -1,6 +1,6 @@
 ---
 // Eyebrow label, H2, and optional lead: the heading block that opens most
-// sections. Follows the band it sits in.
+// sections. An optional link sits at the right on wide screens.
 interface Props {
   eyebrow: string;
   title: string;
@@ -8,11 +8,17 @@ interface Props {
   maxWidth?: number;
   /** Space below the block, in px. */
   gap?: number;
+  link?: { href: string; label: string };
+  /** Smaller H2, for secondary sections. */
+  small?: boolean;
 }
-const { eyebrow, title, lead, maxWidth = 760, gap = 56 } = Astro.props;
+const { eyebrow, title, lead, maxWidth = 720, gap = 48, link, small = false } = Astro.props;
 ---
-<div data-reveal style={`max-width:${maxWidth}px;margin-bottom:${gap}px;`}>
-  <div class="label" style="margin-bottom:18px;">{eyebrow}</div>
-  <h2 class="display h2">{title}</h2>
-  {lead && <p class="lead" style="margin-top:20px;">{lead}</p>}
+<div data-reveal style={`display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:${gap}px;`}>
+  <div style={`flex:1 1 520px;min-width:0;max-width:${maxWidth}px;`}>
+    <div class="label" style="margin-bottom:14px;">{eyebrow}</div>
+    <h2 class:list={['display', small ? 'h2-sm' : 'h2']}>{title}</h2>
+    {lead && <p style="margin:18px 0 0;font-size:18px;">{lead}</p>}
+  </div>
+  {link && <a href={link.href} class="link">{link.label} →</a>}
 </div>

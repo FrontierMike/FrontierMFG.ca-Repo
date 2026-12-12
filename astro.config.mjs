@@ -22,8 +22,12 @@ export default defineConfig({
   // MDX for Learn articles and case studies (plain .md works without it).
   integrations: [mdx()],
   fonts: [
-    { provider: fontProviders.local(), name: 'Barlow Condensed', cssVariable: '--font-barlow', fallbacks: ['Arial Narrow', 'sans-serif'],
-      options: { variants: fontsource('barlow-condensed', 'barlow-condensed', [600, 700]) } },
+    // Headings. One variable file carries both the weight and width axes, so
+    // the semi-expanded heavy cut (font-stretch 112%, weight 800) needs no
+    // extra downloads.
+    { provider: fontProviders.local(), name: 'Archivo', cssVariable: '--font-archivo', fallbacks: ['Arial', 'sans-serif'],
+      options: { variants: [{ weight: '100 900', stretch: '62% 125%', style: 'normal',
+        src: ['@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2'] }] } },
     { provider: fontProviders.local(), name: 'IBM Plex Sans', cssVariable: '--font-plex-sans', fallbacks: ['sans-serif'],
       options: { variants: fontsource('ibm-plex-sans', 'ibm-plex-sans', [400, 500, 600]) } },
     { provider: fontProviders.local(), name: 'IBM Plex Mono', cssVariable: '--font-plex-mono', fallbacks: ['monospace'],

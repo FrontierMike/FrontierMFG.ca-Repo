@@ -1,52 +1,123 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import BookCta from '../components/BookCta.astro';
-import DimensionLine from '../components/DimensionLine.astro';
-import CredentialsStrip from '../components/CredentialsStrip.astro';
+import ContactCta from '../components/ContactCta.astro';
+import mike from '../assets/mike-wait.jpg';
+
+// Career as a drawing revision table. Employer names are left out on purpose.
+const revisions = [
+  { rev: 'A', year: '2008', text: "C-level welding program, Kwantlen Polytechnic University. Dean's honour roll." },
+  { rev: 'B', year: '2011', text: 'Welding, fabrication, machining and millwright work in marine, sawmill and structural shops.' },
+  { rev: 'C', year: '2016', text: 'Founded Frontier Manufacturing Services.' },
+  { rev: 'D', year: '2017', text: 'BCIT: Mechanical Engineering Technology diploma, then B.Eng (Mechanical), 2021. Baja SAE team captain and chief engineer.' },
+  { rev: 'E', year: '2021', text: 'Machine design for custom automation builders: automated machines, robot cells, material handling.' },
+  { rev: 'F', year: '2024', text: 'Design engineering for high-volume vehicle components: GD&T drawing packages, test rigs, failure analysis.' },
+];
+
+const toolbox = [
+  { title: 'CAD & drafting', items: ['SolidWorks + PDM', 'Weldments & sheet metal', 'Autodesk Inventor', 'Schematics & drawings', 'GD&T, ASME Y14.5', 'Tolerance stack-ups'] },
+  { title: 'Automation', items: ['Universal Robots', 'PolyScope programming', 'PLC', 'Sensors & industrial I/O', 'Pneumatics', 'Hydraulics'] },
+  { title: 'Electronics & code', items: ['KiCad PCB design', 'C/C++ firmware', 'Python', 'Data acquisition', 'MQTT', 'Grafana dashboards'] },
+  { title: 'Shop', items: ['MIG & TIG welding', 'CNC milling', 'HSMWorks CAM', 'Steel, aluminum, stainless', 'Millwright work', 'Mechanical assembly'] },
+];
+
+const forFun = [
+  'A 4-axis benchtop CNC router, every mechanical part designed and made in-house',
+  'Wireless machine-monitoring hardware: PCB, sensors and firmware (Lightwell)',
+];
+
+const credentials = [
+  { label: 'Degree', value: 'B.Eng Mechanical, BCIT' },
+  { label: 'Registration', value: 'EIT, Engineers & Geoscientists BC' },
+  { label: 'Trade', value: 'C-level welding, Kwantlen' },
+  { label: 'Based in', value: 'Surrey, BC' },
+];
 ---
 <Base
-  title="About Mike Wait — Frontier MFG"
-  description="I help BC manufacturers modernize the equipment they already have. I measure where time and output are going, then automate the parts that pay back fastest."
+  title="About Mike Wait, B.Eng, EIT — Frontier MFG"
+  description="Frontier Manufacturing Services is Mike Wait: an engineer in training (EIT) with a decade of welding, machining and millwright work behind a mechanical engineering degree from BCIT."
   breadcrumb={[['About', '/about']]}
 >
   <Header />
   <main>
-
-    <section class="band-dark blueprint" style="border-bottom:1px solid var(--line);">
-      <div class="wrap" style="padding-block:clamp(64px,9vw,120px);">
-        <div class="label" style="margin-bottom:22px;">About</div>
-        <div style="max-width:980px;">
-          <h1 class="display h1" style="font-size:clamp(2.75rem,1.8rem+4vw,4.5rem);">I help BC manufacturers modernize the equipment they already have.</h1>
-          <DimensionLine class="mt-6" />
+    <section class="band-dark blueprint" style="border-bottom:1.5px solid var(--frame);">
+      <div class="wrap" style="padding-block:clamp(56px,6vw,96px);display:flex;flex-wrap:wrap;gap:48px 64px;align-items:center;">
+        <div style="flex:1.3 1 520px;min-width:0;">
+          <div class="label" style="margin-bottom:20px;">About</div>
+          <h1 class="display h1">A designer who started on the shop floor.</h1>
+          <p class="lead" style="margin-top:24px;max-width:640px;">Frontier Manufacturing Services is Mike Wait: an engineer in training (EIT) with a decade of welding, machining and millwright work behind the degree.</p>
         </div>
-        <p class="lead" style="margin-top:26px;max-width:680px;font-size:1.3rem;">I measure where time and output are going, then automate the parts that pay back fastest.</p>
+        <Image
+          src={mike}
+          alt="Portrait of Mike Wait"
+          widths={[440, 880]}
+          sizes="(min-width: 900px) 440px, 100vw"
+          loading="eager"
+          style="display:block;flex:1 1 340px;min-width:0;max-width:440px;width:100%;height:auto;aspect-ratio:4 / 5;object-fit:cover;object-position:50% 30%;background:#0B0B0C;border:1.5px solid var(--frame);box-shadow:8px 8px 0 var(--color-safety);"
+        />
       </div>
     </section>
 
-    <section class="band-light blueprint section">
-      <div class="wrap grid gap-10 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)] items-start">
-        <!-- TODO: photo — a portrait of Mike, ideally on a shop floor, replaces
-             the monogram tile. -->
-        <div class="card" data-reveal style="padding:28px;display:flex;align-items:center;gap:18px;">
-          <div aria-hidden="true" style="width:72px;height:72px;flex-shrink:0;border-radius:4px;background:var(--color-ink);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:22px;font-weight:500;color:var(--color-paper);position:relative;">MW<span style="position:absolute;top:9px;right:9px;width:7px;height:7px;background:var(--color-safety);transform:rotate(45deg);"></span></div>
-          <div>
-            <div class="h3">Mike Wait</div>
-            {/* Credentials line. TODO: Mike to write. Any title must show
-                "EIT" with equal prominence. */}
-            <div class="label" style="margin-top:6px;">Founder · B.Eng, EIT</div>
-          </div>
+    <section class="band-dark" style="padding-block:clamp(64px,7vw,104px);">
+      <div class="wrap" style="display:flex;flex-wrap:wrap;gap:48px 64px;">
+        <div data-reveal style="flex:1 1 480px;min-width:0;">
+          <div class="label" style="margin-bottom:14px;">The short version</div>
+          <p style="margin:0 0 18px;font-size:18px;">I started welding in 2011, and spent the next decade in marine, sawmill and structural shops: welding, machining, installing and fixing equipment. That's where I learned how things actually get built, and why some designs fight the people building them.</p>
+          <p style="margin:0 0 18px;font-size:18px;">After a diploma and a mechanical engineering degree at BCIT, I've designed custom automated machines and robot cells, material handling for heavy industry, production tooling, and high-volume vehicle components.</p>
+          <p class="strong" style="margin:0;font-size:18px;">Frontier is where those two halves meet. You get designs that have been checked against the shop floor, from someone who can also pick up the welder.</p>
         </div>
-        <div>
-          <div class="label" style="margin-bottom:16px;" data-reveal>Background</div>
-          <CredentialsStrip />
+        <div data-reveal style="flex:1 1 480px;min-width:0;">
+          <div class="label" style="margin-bottom:14px;">Revision history</div>
+          <ol style="list-style:none;margin:0;padding:0;border:1.5px solid var(--frame);background:var(--color-steel-900);font-size:15.5px;">
+            <li aria-hidden="true" style="display:flex;gap:16px;padding:13px 18px;border-bottom:1px solid var(--line);background:var(--color-steel-800);"><span class="label" style="flex:0 0 34px;">Rev</span><span class="label" style="flex:0 0 82px;">Year</span><span class="label">Description</span></li>
+            {revisions.map((r) => (
+              <li style="display:flex;gap:16px;padding:13px 18px;border-bottom:1px solid var(--line);"><span class="label-muted" style="flex:0 0 34px;">{r.rev}</span><span class="mono" style="flex:0 0 82px;font-size:12px;letter-spacing:0.12em;color:var(--text);">{r.year}</span><span>{r.text}</span></li>
+            ))}
+            <li style="display:flex;gap:16px;padding:13px 18px;background:var(--color-safety-wash);"><span class="label" style="flex:0 0 34px;">G</span><span class="label" style="flex:0 0 82px;">Now</span><span class="strong">Design services for BC manufacturers, under the Frontier name.</span></li>
+          </ol>
         </div>
       </div>
     </section>
 
-    <BookCta title="Let's look at your numbers." copy="Book a Productivity Assessment and I'll walk your floor, talk to your operators, and show you where the time and output are going." />
+    <section class="band-steel" style="padding-block:clamp(64px,7vw,104px);">
+      <div class="wrap">
+        <div style="max-width:720px;margin-bottom:40px;">
+          <div class="label" style="margin-bottom:14px;">Toolbox</div>
+          <h2 class="display h2-sm">Desk tools and shop tools.</h2>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:20px;">
+          {toolbox.map((g, i) => (
+            <div class="card" data-reveal style={`--reveal-delay:${i * 70}ms;flex:1 1 260px;min-width:0;padding:22px;`}>
+              <h3 class="label-text" style="margin-bottom:14px;font-weight:500;">{g.title}</h3>
+              <ul class="chips">{g.items.map((it) => <li>{it}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+        <div style="margin-top:28px;border-top:1px solid var(--line);padding-top:20px;display:flex;flex-wrap:wrap;gap:10px 40px;font-size:15px;">
+          <span class="label-muted" style="flex:0 0 auto;padding-top:2px;">Built for fun</span>
+          <ul style="flex:1 1 600px;margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 32px;">
+            {forFun.map((f) => <li style="flex:1 1 320px;">— {f}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
 
+    <section class="band-dark" style="padding-block:clamp(56px,6vw,88px);">
+      <div class="wrap">
+        <ul class="cells">
+          {credentials.map((c) => (
+            <li style="flex:1 1 240px;padding:20px 22px;">
+              <div class="label-muted" style="font-size:10.5px;">{c.label}</div>
+              <div class="strong">{c.value}</div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <ContactCta />
   </main>
   <Footer />
 </Base>

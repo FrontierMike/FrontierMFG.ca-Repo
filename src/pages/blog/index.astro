@@ -1,0 +1,92 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import PageHero from '../../components/PageHero.astro';
+import ContactCta from '../../components/ContactCta.astro';
+import { business } from '../../data/site';
+import { getBlogPosts, blogTopics, topicLabel } from '../../data/content';
+
+// Published posts only in production; drafts show under `astro dev`.
+const posts = await getBlogPosts();
+const dateFmt = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+---
+<Base
+  title="Blog: Lean Manufacturing, Scrap, Setup Time & Machine Design — Frontier MFG"
+  description="Practical articles on lean manufacturing, scrap, setup time, machine design and automation, written for the people who run BC shops."
+  breadcrumb={[['Blog', '/blog']]}
+>
+  <Header />
+  <main>
+    <PageHero
+      eyebrow="Blog"
+      title="Notes from the shop floor."
+      lead="Practical articles on lean manufacturing, scrap, setup time, machine design and automation, written for the people who run BC shops."
+      titleWidth={900}
+    />
+
+    <!-- Posts, drawn as a drawing register -->
+    <section class="band-dark" style="padding-block:clamp(64px,7vw,104px);">
+      <div class="wrap">
+        <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px;margin-bottom:32px;">
+          <div>
+            <div class="label" style="margin-bottom:14px;">Drawing register</div>
+            <h2 class="display h2-sm">Latest articles</h2>
+          </div>
+          <span class="label-muted">{posts.length} {posts.length === 1 ? 'entry' : 'entries'}</span>
+        </div>
+        <ol style="list-style:none;margin:0;padding:0;border:1.5px solid var(--frame);background:var(--color-steel-900);">
+          <li aria-hidden="true" style="display:flex;gap:16px;padding:13px 22px;border-bottom:1px solid var(--line);background:var(--color-steel-800);">
+            <span class="label" style="flex:0 0 56px;">No.</span>
+            <span class="label" style="flex:1 1 auto;">Title</span>
+            <span class="label hidden md:inline" style="flex:0 0 200px;">Topic</span>
+            <span class="label hidden sm:inline" style="flex:0 0 120px;">Date</span>
+          </li>
+          {posts.length > 0 ? posts.map((p, i) => (
+            <li style="border-bottom:1px solid var(--line);">
+              <a href={`/blog/${p.id}`} class="register-row" style="display:flex;flex-wrap:wrap;gap:6px 16px;padding:18px 22px;">
+                <span class="label-muted" style="flex:0 0 56px;padding-top:4px;">{String(posts.length - i).padStart(3, '0')}</span>
+                <span style="flex:1 1 320px;min-width:0;">
+                  <span class="strong register-title" style="display:block;font-size:18px;line-height:1.35;">{p.data.title}</span>
+                  <span style="display:block;margin-top:4px;font-size:15px;">{p.data.description}</span>
+                  {p.data.draft && <span class="pill" style="margin-top:8px;">Draft · not published</span>}
+                </span>
+                <span class="label" style="flex:0 0 200px;padding-top:4px;">{topicLabel(p.data.topic)}</span>
+                <span class="label-muted" style="flex:0 0 120px;padding-top:4px;">{dateFmt.format(p.data.pubDate)}</span>
+              </a>
+            </li>
+          )) : (
+            <li style="padding:64px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;background-image:repeating-linear-gradient(-45deg,rgb(138 147 156 / 0.06) 0 1px,transparent 1px 14px);">
+              <span class="label-muted">No posts yet</span>
+              <p class="strong" style="margin:12px 0 0;font-size:22px;">The first articles are being written.</p>
+              <p style="margin:8px 0 0;font-size:17px;max-width:520px;">Have a question you'd like answered here? Send it in. Names and companies stay out of anything that gets written up.</p>
+              <a href={`mailto:${business.email}?subject=Blog%20topic`} class="btn btn-secondary" style="margin-top:24px;">Suggest a topic →</a>
+            </li>
+          )}
+        </ol>
+      </div>
+    </section>
+
+    <!-- Topics -->
+    <section class="band-steel" style="padding-block:clamp(64px,7vw,104px);">
+      <div class="wrap">
+        <div style="max-width:720px;margin-bottom:40px;">
+          <div class="label" style="margin-bottom:14px;">Topics</div>
+          <h2 class="display h2-sm">What I'll write about.</h2>
+        </div>
+        <ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:20px;">
+          {blogTopics.map((t, i) => (
+            <li class="card" data-reveal style={`--reveal-delay:${(i % 3) * 70}ms;flex:1 1 340px;min-width:0;padding:24px;`}>
+              <span class="label">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="h3" style="margin:10px 0 8px;font-size:20px;line-height:1.25;">{t.label}</h3>
+              <p style="margin:0;font-size:16px;line-height:1.55;">{t.blurb}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <ContactCta />
+  </main>
+  <Footer />
+</Base>

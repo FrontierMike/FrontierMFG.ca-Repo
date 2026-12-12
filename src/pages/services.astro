@@ -4,135 +4,158 @@ import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import PageHero from '../components/PageHero.astro';
-import BookCta from '../components/BookCta.astro';
-import ServiceIcon from '../components/ServiceIcon.astro';
+import ContactCta from '../components/ContactCta.astro';
 import { serviceArea, services } from '../data/site';
 import { ORG_ID } from '../data/schema';
 
-// Long-form copy per service, keyed by the ids in src/data/site.ts.
-const detail: Record<(typeof services)[number]['id'], { what: string; who: string[]; get: string[]; cta: string; link?: { href: string; label: string } }> = {
-  assessment: {
-    what: 'A short on-site audit of your shop. We walk the floor, talk to your operators, and go through the records you already keep. You get an estimate of what you could save, and how fast a project would pay for itself.',
-    who: [
-      "Owners who know they're losing time or output, but can't say exactly where",
-      'Shops weighing an automation project that want the numbers first',
-      "Anyone who has been quoted a robot and isn't sure it pays",
-    ],
-    get: [
-      'A baseline of where your hours, scrap, and downtime go',
-      'A short list of fixes, ranked by payback',
-      'A savings and payback estimate built from your own numbers',
-    ],
-    cta: 'Book a Productivity Assessment',
+type Detail = {
+  intro: string;
+  fit: string[];
+  work: string[];
+  record: string;
+  /** Sign-off note, where part of the work may need a professional engineer. */
+  note?: string;
+};
+
+// Long-form copy per service, keyed by the ids in src/data/site.ts. Keep the
+// wording inside what an EIT may offer: no sealed work, no safety-system
+// design, no engineering calculations sold as a service.
+const detail: Record<(typeof services)[number]['id'], Detail> = {
+  machines: {
+    intro: 'When nothing off the shelf does the job, we design the machine that does. Special-purpose machines, conveyors, part transfers and lift assists, sized to your parts, your volumes and the space you have.',
+    fit: ['A manual job is slow, hard on people, or hard to staff', 'Parts move between stations by hand', "You've been told the machine you need doesn't exist"],
+    work: ['Special-purpose and automated machines', 'Chain, roller and slat conveyors; part transfers', 'Lift assists and ergonomic handling', 'Frames, mechanisms and drives', 'Commissioning and troubleshooting on site'],
+    record: 'An automated bending machine, designed solo from concept through installation. Custom machinery and material handling for the lumber industry.',
+    note: "Safety-critical design, such as guarding and interlocks, may need sign-off from a professional engineer. We'll tell you when it does, and work with your engineer or safety provider.",
   },
-  'robot-cells': {
-    what: 'A cobot (collaborative robot) or industrial robot cell takes over a repetitive job: loading and unloading a machine, moving parts from one place to another, or a manual station that ties up a person all shift.',
-    who: [
-      'Shops running the same parts again and again',
-      'Operators stuck tending a machine instead of running the shop',
-      'Stations that are hard to staff',
-    ],
-    get: [
-      'A cell sized to the job and your volume',
-      'Payback worked out from your measured numbers before you commit',
-      'Integration, start-up, and operator training',
-    ],
-    cta: 'Start with an assessment',
+  fixtures: {
+    intro: 'Good fixtures make parts repeatable and jobs faster. We design and build them for welding, assembly, machining and inspection, plus test rigs that prove a part or product does what it should.',
+    fit: ['Setups take too long, or parts vary from one to the next', "Quality checks rely on someone's eye", 'You need to prove a product meets its spec'],
+    work: ['Welding and assembly fixtures', 'CNC workholding and production tooling', 'Inspection and check fixtures', 'Instrumented test rigs: sensors and data acquisition', 'End-of-arm tooling: grippers and suction heads'],
+    record: 'Lightweight suction heads for two opposing arms on a high-speed packaging machine. A compressor test bench that checks tank fill time against spec.',
   },
-  'controls-retrofits': {
-    what: "Plenty of older machines are still mechanically sound but run on outdated controls: obsolete PLCs (programmable logic controllers), relay logic, or parts you can't buy anymore. A retrofit replaces the controls and keeps the machine.",
-    who: [
-      'Machines that are solid but getting hard to keep running',
-      'Equipment with controllers or parts that are no longer supported',
-      'Shops where one person is the only one who knows how the old logic works',
-    ],
-    get: [
-      'Up-to-date controls on the machine you already own',
-      'Documentation your team can work from',
-      'A straight comparison against replacing the machine',
-    ],
-    cta: 'Start with an assessment',
+  'fluid-power': {
+    intro: 'Cylinders, valves and circuits that suit the job. We design new pneumatic and hydraulic systems, and fix existing ones that leak, stall, slam or break.',
+    fit: ['A component keeps breaking and keeps getting replaced', 'Motion is too slow, too fast, or slams at the end of stroke', "You're adding a new actuated station"],
+    work: ['Pneumatic and hydraulic circuit design and schematics', 'Cylinder, valve and actuator selection from manufacturer data', 'Air supply, filtration and fitting specs', 'Cushioning and dampers for controlled motion', 'Troubleshooting and retrofits for actuators that keep breaking'],
+    record: 'Shuttle valves that kept breaking: a guided support rail took the side load off the valve. An adjustable pneumatic damper so heavy machine doors close without slamming.',
   },
-  'machine-monitoring': {
-    what: "Machine monitoring records when each machine runs, stops, and makes parts, so your baseline keeps itself current instead of being a one-time snapshot. We're developing our own system for this, Lightwell; it isn't available to install yet.",
-    who: ['Shops that want running numbers on their machines, not a one-time study'],
-    get: ['Today, the same measurements by time study and from your own records, as part of a Productivity Assessment'],
-    cta: 'Start with an assessment',
-    link: { href: '/how-it-works#measure', label: 'How we measure today' },
+  automation: {
+    intro: 'Automation that fits the job: a cobot cell, a sensor that catches a bad part, or two machines that finally work together. Mechanical design, robot programming and integration, coordinated with your controls and electrical people.',
+    fit: ['An operator is stuck tending a machine', 'You run the same parts again and again', 'An older machine is sound but its controls are obsolete'],
+    work: ['Cobot and robot cells: machine tending, pick-and-place', 'Gantries and seventh-axis robot travel', 'Reach studies, cell layout and robot programming', 'Sensors, I/O and machine integration', 'Controls retrofits for older machines'],
+    record: 'A UR10e cobot on a ballscrew-driven gantry, tending several stations of a tube-bending machine: reach study and programming.',
+    note: "Robot safety systems may need sign-off from a professional engineer. We'll tell you when they do, and work with your engineer or safety provider. Panel and field wiring are done with your electrician or a licensed electrical contractor.",
+  },
+  process: {
+    intro: "Sometimes the fix isn't a machine. We look at how work moves through your shop and where time, material and output are lost, then go after the causes.",
+    fit: ['Scrap or rework is eating your margin', 'A recurring failure that nobody has pinned down', "You know you're losing time, but not where"],
+    work: ['Lean layouts, workflow and line balancing', 'Setup and changeover reduction', 'Scrap reduction and error-proofing', 'Downtime and OEE (overall equipment effectiveness) analysis', 'Troubleshooting recurring failures'],
+    record: "Silos that wouldn't feed, traced to cone angle and fixed with fluidizers. A stuck valve traced to contamination by electron-microscope analysis.",
+  },
+  cad: {
+    intro: '3D models, drawings and design-for-manufacturing reviews for your own projects, done to a standard a supplier can quote and build from.',
+    fit: ['Suppliers reject parts, or quotes come back high', "Parts only exist as sketches, old prints, or in someone's head", "A part is obsolete and there's no drawing for it", 'You need a full drawing package for a build'],
+    work: ['SolidWorks models, weldments and sheet metal', 'Drawing packages and BOMs, GD&T to ASME Y14.5', 'Sketches, old prints and existing parts modelled in CAD', 'Design for machining, sheet metal, casting and moulding', 'Prototype parts, machined and welded'],
+    record: 'Production drawing packages with GD&T for high-volume vehicle components, and more than 70 drawing and design changes taken through review and release.',
   },
 };
 
-const serviceSchema = services.map((s) => ({
+const assessment = {
+  name: 'Productivity Assessment',
+  intro: 'A short on-site audit that ends with a savings and payback estimate. Useful when you know something should change but not what to fix first.',
+};
+
+const serviceSchema = [
+  ...services.map((s) => ({ name: s.title, description: detail[s.id].intro })),
+  { name: assessment.name, description: assessment.intro },
+].map((s) => ({
   '@type': 'Service',
-  name: s.title,
-  description: detail[s.id].what,
-  serviceType: s.title,
+  ...s,
+  serviceType: s.name,
   provider: { '@id': ORG_ID },
   areaServed: serviceArea.map((city) => ({ '@type': 'City', name: city })),
 }));
-
 ---
 <Base
-  title="Automation Services: Assessments, Robot Cells, Controls Retrofits — Frontier MFG"
-  description="Productivity assessments, cobot and robot cells, and controls retrofits for older equipment, for small and mid-size BC manufacturers."
+  title="Services: Custom Machines, Fixtures, Pneumatics & Automation — Frontier MFG"
+  description="Custom machines and material handling, jigs and fixtures, pneumatic and hydraulic design, automation and robotics, process improvement, and CAD design and drafting for BC manufacturers."
   breadcrumb={[['Services', '/services']]}
   schema={serviceSchema}
 >
   <Header />
   <main>
-
     <PageHero
       eyebrow="Services"
-      title="Automation that starts with your numbers."
-      lead="Four ways we help BC shops get more out of the equipment and people they already have. Every project starts with a Productivity Assessment."
+      title="Design and build for the shop floor, start to finish."
+      lead="Six kinds of work, plus the Productivity Assessment. Pick the one you need, or bring us the problem and we'll work out which ones it takes."
+      titleWidth={980}
     >
-      <a href="/contact" class="btn btn-primary">Book a Productivity Assessment <ArrowRight class="arrow" size={18} stroke-width={2} aria-hidden="true" /></a>
-      <a href="/how-it-works" class="btn btn-secondary">How it works</a>
+      <nav aria-label="On this page" style="display:flex;flex-wrap:wrap;gap:10px;">
+        {services.map((s, i) => (
+          <a href={`#${s.id}`} class="card" style="padding:10px 14px;font-size:14.5px;font-weight:500;color:var(--text);"><span class="label" style="margin-right:8px;">{String(i + 1).padStart(2, '0')}</span>{s.short}</a>
+        ))}
+      </nav>
     </PageHero>
 
-    <section class="band-light blueprint section">
-      <div class="wrap" style="display:flex;flex-direction:column;gap:28px;">
+    <div class="band-dark">
+      <div class="wrap" style="padding-block:24px clamp(72px,8vw,112px);">
         {services.map((s, i) => {
           const d = detail[s.id];
           return (
-            <article id={s.id} class="card anchor grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]" data-reveal style="padding:clamp(24px,4vw,44px);">
-              {/* TODO: photo — a real photo of this kind of work can sit
-                  beside or above this block once Mike supplies one. */}
-              <div>
-                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-bottom:20px;">
-                  <span class="icon-tile"><ServiceIcon id={s.id} /></span>
-                  <span class="label" style="font-size:13px;">{String(i + 1).padStart(2, '0')} / Service</span>
-                  {'inDevelopment' in s && <span class="pill">In development</span>}
+            <>
+              <article id={s.id} style={`padding:56px 0;display:flex;flex-wrap:wrap;gap:32px 56px;${i > 0 ? 'border-top:1.5px solid var(--frame);' : ''}`}>
+                <div style="flex:1.2 1 500px;min-width:0;">
+                  <div class="label" style="margin-bottom:14px;">{String(i + 1).padStart(2, '0')} / Service</div>
+                  <h2 class="display" style="font-size:clamp(1.875rem,1.4rem + 1.6vw,2.625rem);line-height:1.06;">{s.title}</h2>
+                  <p style="margin:16px 0 26px;font-size:18px;">{d.intro}</p>
+                  <h3 class="label-text" style="margin-bottom:12px;">Good fit when</h3>
+                  <ul class="dash-list">{d.fit.map((f) => <li>{f}</li>)}</ul>
+                  {d.note && <p class="note">{d.note}</p>}
                 </div>
-                <h2 class="display h2" style="font-size:clamp(2rem,1.5rem+2vw,3rem);">{s.title}</h2>
-                <p style="margin:16px 0 28px;font-size:17.5px;line-height:1.65;">{d.what}</p>
-                <div style="display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;">
-                  <a href="/contact" class:list={['btn', s.id === 'assessment' ? 'btn-primary' : 'btn-secondary']}>{d.cta} <ArrowRight class="arrow" size={18} stroke-width={2} aria-hidden="true" /></a>
-                  {d.link && <a href={d.link.href} class="link">{d.link.label}</a>}
+                <div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:16px;">
+                  <div class="card" style="padding:22px 24px;">
+                    <h3 class="label-text" style="margin-bottom:14px;">Typical work</h3>
+                    <ul class="dash-list">{d.work.map((w) => <li>{w}</li>)}</ul>
+                  </div>
+                  <div class="record"><div class="label" style="margin-bottom:8px;">From the record</div>{d.record}</div>
                 </div>
-              </div>
-              <div class="split-rule grid content-start gap-7 sm:grid-cols-2 lg:grid-cols-1">
-                <div>
-                  <h3 class="label-muted" style="margin:0 0 12px;color:var(--text);">Who it's for</h3>
-                  <ul class="dash-list" style="font-size:15.5px;">
-                    {d.who.map((b) => <li>{b}</li>)}
-                  </ul>
-                </div>
-                <div>
-                  <h3 class="label-muted" style="margin:0 0 12px;color:var(--text);">What you get</h3>
-                  <ul class="dash-list" style="font-size:15.5px;">
-                    {d.get.map((b) => <li>{b}</li>)}
-                  </ul>
-                </div>
-              </div>
-            </article>
+              </article>
+
+              {s.id === 'process' && (
+                <section id="assessment" class="cells" style="margin:0 0 56px;border-radius:3px;background:var(--color-steel-900);">
+                  <div style="flex:1.2 1 460px;min-width:0;padding:32px;">
+                    <div class="label" style="margin-bottom:12px;">Part of 05 · A good first step</div>
+                    <h2 class="display" style="font-size:clamp(1.75rem,1.4rem + 1.1vw,2.25rem);line-height:1.08;">{assessment.name}</h2>
+                    <p style="margin:14px 0 24px;font-size:17px;">{assessment.intro}</p>
+                    <a href="/contact" class="btn btn-primary">Book a Productivity Assessment <ArrowRight class="arrow" size={18} stroke-width={2} aria-hidden="true" /></a>
+                  </div>
+                  <div style="flex:1 1 260px;min-width:0;padding:32px;">
+                    <h3 class="label-text" style="margin-bottom:14px;">What we look at</h3>
+                    <ul class="dash-list"><li>A walk of your floor</li><li>Operator interviews</li><li>Your records: production counts, downtime, scrap, overtime</li></ul>
+                  </div>
+                  <div style="flex:1 1 260px;min-width:0;padding:32px;">
+                    <h3 class="label-text" style="margin-bottom:14px;">What you get</h3>
+                    <ul class="dash-list"><li>A baseline in hours and dollars</li><li>Fixes ranked by payback</li><li>A savings and payback estimate</li></ul>
+                    <a href="/payback-calculator" class="link" style="display:inline-block;margin-top:18px;font-size:15.5px;">Try the payback calculator →</a>
+                  </div>
+                </section>
+              )}
+            </>
           );
         })}
+
+        <aside id="lightwell" style="border:1.5px dashed var(--frame);border-radius:3px;padding:22px 26px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:baseline;">
+          <span class="pill" style="font-size:11px;">In development</span>
+          <p style="flex:1 1 520px;margin:0;font-size:16px;"><strong class="strong">Lightwell machine monitoring.</strong> Wireless sensors that clip onto existing machines and track cycles, uptime and OEE on a live dashboard. Not available to install yet.</p>
+        </aside>
       </div>
-    </section>
+    </div>
 
-    <BookCta title="Not sure which one you need?" copy="That's what the assessment is for. We look at your floor and your numbers first, then tell you which fix pays back fastest, including when the answer is a fixture and not a robot." />
-
+    <ContactCta
+      title="Not sure which one you need?"
+      copy="Bring us the problem. We'll look at it with you and tell you which kind of fix it needs, even when that's a simple fixture and not a machine."
+    />
   </main>
   <Footer />
 </Base>

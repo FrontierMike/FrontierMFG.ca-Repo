@@ -1,0 +1,88 @@
+---
+// Hero drawing: a pneumatic clamp fixture drawn as a shop drawing, with a
+// parts list and title block. Light linework on the steel panel; the orange
+// part is the clamp pad, shown closed (solid) and open (dashed).
+// Colours are fixed here because SVG attributes can't read CSS variables.
+---
+<figure style="margin:0;background:var(--color-steel-900);border:1.5px solid var(--frame);padding:10px;box-shadow:8px 8px 0 var(--color-safety);">
+<svg viewBox="0 0 560 440" width="100%" role="img" aria-label="Technical drawing of a pneumatic clamp fixture: a solenoid valve drives a cylinder that clamps a workpiece against a stop block on a base plate" style="display:block">
+<defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#8A939C" stroke-width="0.7"></line></pattern>
+<marker id="arw" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#D5D9DD"></path></marker>
+</defs>
+<g fill="none" stroke="#D5D9DD">
+<rect x="8" y="8" width="544" height="424" stroke-width="1.2"></rect>
+<rect x="22" y="22" width="516" height="396" stroke-width="0.8"></rect>
+<path d="M151 8v14M280 8v14M409 8v14M8 151h14M8 280h14" stroke-width="0.8"></path>
+</g>
+<g font-family="IBM Plex Mono, monospace" font-size="8" fill="#8A939C" text-anchor="middle">
+<text x="86" y="18">1</text><text x="215" y="18">2</text><text x="345" y="18">3</text><text x="474" y="18">4</text>
+<text x="15" y="90">A</text><text x="15" y="218">B</text><text x="15" y="350">C</text>
+</g>
+<g fill="none" stroke="#D5D9DD" stroke-width="1.6" stroke-linejoin="round">
+<circle cx="130" cy="70" r="10"></circle>
+<path d="M130 80v30"></path>
+<rect x="70" y="110" width="60" height="34"></rect>
+<rect x="130" y="110" width="60" height="34"></rect>
+<rect x="54" y="118" width="16" height="18"></rect>
+<path d="M54 136l16-18" stroke-width="1"></path>
+<path d="M190 127l4-7 4 14 4-14 4 14 3-7" stroke-width="1.1"></path>
+<path d="M82 140l36-26M82 114l36 26" stroke-width="1.1"></path>
+<path d="M145 140v-26M175 140v-26" stroke-width="1.1"></path>
+<path d="M100 144v36h-14v46M160 144v36h14v46"></path>
+<rect x="62" y="222" width="12" height="56"></rect>
+<rect x="74" y="230" width="112" height="40"></rect>
+<rect x="186" y="222" width="12" height="56"></rect>
+<path d="M74 234h112M74 266h112" stroke-width="0.7"></path>
+<rect x="198" y="245" width="38" height="10"></rect>
+<rect x="76" y="270" width="108" height="20"></rect>
+<rect x="246" y="226" width="150" height="48" fill="url(#hatch)"></rect>
+<rect x="266" y="274" width="20" height="16"></rect>
+<rect x="356" y="274" width="20" height="16"></rect>
+<rect x="396" y="210" width="30" height="80"></rect>
+<rect x="50" y="290" width="420" height="24"></rect>
+</g>
+<path d="M126 82l4-8 4 8z" fill="#D5D9DD"></path>
+<rect x="118" y="232" width="10" height="36" fill="none" stroke="#D5D9DD" stroke-width="0.9" stroke-dasharray="4 3"></rect>
+<rect x="404" y="226" width="14" height="10" fill="none" stroke="#D5D9DD" stroke-width="0.9" stroke-dasharray="4 3"></rect>
+<rect x="236" y="236" width="10" height="28" fill="#F47B20" stroke="#D5D9DD" stroke-width="1.6"></rect>
+<rect x="286" y="236" width="10" height="28" fill="none" stroke="#F47B20" stroke-width="1.2" stroke-dasharray="7 3 2 3"></rect>
+<path d="M34 250h440" stroke="#D5D9DD" stroke-width="0.7" stroke-dasharray="18 4 3 4"></path>
+<g stroke="#D5D9DD" stroke-width="0.8" fill="none">
+<path d="M58 230H32M58 270H32"></path>
+<path d="M38 232v36" marker-start="url(#arw)" marker-end="url(#arw)"></path>
+<path d="M241 232V196M291 232V196"></path>
+<path d="M243 202h46" marker-start="url(#arw)" marker-end="url(#arw)"></path>
+<path d="M50 318v22M470 318v22"></path>
+<path d="M52 334h416" marker-start="url(#arw)" marker-end="url(#arw)"></path>
+<path d="M190 124L226 110M64 226L52 206M330 226V206M420 210l22-18" stroke-width="0.9"></path>
+</g>
+<g font-family="IBM Plex Mono, monospace" font-size="10" fill="#D5D9DD" text-anchor="middle">
+<text x="266" y="196">50 STROKE</text>
+<text x="260" y="330">420</text>
+<text transform="translate(29 250) rotate(-90)">Ø40 BORE</text>
+</g>
+<g font-family="IBM Plex Mono, monospace" font-size="11" font-weight="500" text-anchor="middle">
+<circle cx="238" cy="106" r="11" fill="#1E2328" stroke="#D5D9DD" stroke-width="1.2"></circle><text x="238" y="110" fill="#D5D9DD">1</text>
+<circle cx="48" cy="196" r="11" fill="#1E2328" stroke="#D5D9DD" stroke-width="1.2"></circle><text x="48" y="200" fill="#D5D9DD">2</text>
+<circle cx="330" cy="195" r="11" fill="#1E2328" stroke="#D5D9DD" stroke-width="1.2"></circle><text x="330" y="199" fill="#D5D9DD">3</text>
+<circle cx="452" cy="184" r="11" fill="#1E2328" stroke="#D5D9DD" stroke-width="1.2"></circle><text x="452" y="188" fill="#D5D9DD">4</text>
+</g>
+<g fill="none" stroke="#D5D9DD">
+<rect x="30" y="350" width="262" height="62" stroke-width="1.1"></rect>
+<path d="M30 362.4h262M30 374.8h262M30 387.2h262M30 399.6h262M52 350v62M262 350v62" stroke-width="0.6"></path>
+<rect x="302" y="350" width="228" height="62" stroke-width="1.1"></rect>
+<path d="M302 371h228M302 391h228M450 350v21M400 391v21M462 391v21" stroke-width="0.6"></path>
+</g>
+<g font-family="IBM Plex Mono, monospace" font-size="7.6" fill="#D5D9DD">
+<text x="36" y="359">ITEM</text><text x="58" y="359">DESCRIPTION</text><text x="267" y="359">QTY</text>
+<text x="38" y="371.5">1</text><text x="58" y="371.5">SOLENOID VALVE, 5/2, SPRING RETURN</text><text x="273" y="371.5">1</text>
+<text x="38" y="384">2</text><text x="58" y="384">CYLINDER, Ø40 BORE × 50 STROKE</text><text x="273" y="384">1</text>
+<text x="38" y="396.4">3</text><text x="58" y="396.4">WORKPIECE (REF)</text><text x="273" y="396.4">1</text>
+<text x="38" y="408.8">4</text><text x="58" y="408.8">STOP BLOCK, A2 TOOL STEEL</text><text x="273" y="408.8">1</text>
+<text x="308" y="364" font-size="10" font-weight="500">FRONTIER MFG</text><text x="456" y="364">DWG FM-001</text>
+<text x="308" y="384" font-size="9">PNEUMATIC CLAMP FIXTURE</text>
+<text x="308" y="404">DRAWN M. WAIT, EIT</text><text x="406" y="404">SCALE 1:2</text><text x="470" y="404">REV A</text>
+</g>
+</svg>
+</figure>

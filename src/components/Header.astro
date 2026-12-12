@@ -6,27 +6,25 @@ import { getCaseStudies } from '../data/content';
 const caseStudies = await getCaseStudies();
 
 const links = [
-  { href: '/how-it-works', label: 'How It Works' },
   { href: '/services', label: 'Services' },
-  { href: '/learn', label: 'Learn' },
-  ...(caseStudies.length > 0 ? [{ href: '/case-studies', label: 'Case Studies' }] : []),
+  { href: '/how-it-works', label: 'How we work' },
+  { href: '/#work', label: 'Projects' },
+  ...(caseStudies.length > 0 ? [{ href: '/case-studies', label: 'Case studies' }] : []),
   { href: '/about', label: 'About' },
+  { href: '/blog', label: 'Blog' },
 ];
 
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
-const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
+const isActive = (href: string) => !href.includes('#') && (path === href || path.startsWith(`${href}/`));
 ---
-<header class="band-dark" style="position:sticky;top:0;z-index:50;background:rgb(21 24 27 / 0.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);">
+<header class="band-dark" style="position:sticky;top:0;z-index:50;background:rgb(22 24 27 / 0.94);backdrop-filter:blur(10px);border-bottom:1.5px solid var(--frame);">
   <div class="wrap" style="height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px;">
-    <a href="/" aria-label="Frontier MFG home" style="display:flex;align-items:center;gap:10px;color:var(--text);font-family:var(--font-display);font-weight:700;font-size:24px;letter-spacing:0.04em;">
-      <span aria-hidden="true" style="display:inline-block;width:11px;height:11px;background:var(--color-safety);transform:rotate(45deg);"></span>
-      FRONTIER<span style="color:var(--color-safety);">MFG</span>
-    </a>
+    <a href="/" aria-label="Frontier MFG home" class="wordmark" style="font-size:22px;">FRONTIER<span>MFG</span></a>
     <nav class="nav-desktop" aria-label="Main">
       {links.map((l) => (
         <a href={l.href} class="nav-link" aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a>
       ))}
-      <a href="/contact" class="btn btn-primary btn-sm">Book an Assessment</a>
+      <a href="/contact" class="btn btn-primary btn-sm">Start a project</a>
     </nav>
     <button id="menu-btn" class="menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
       <Menu size={22} stroke-width={1.75} aria-hidden="true" />
@@ -36,7 +34,7 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
     {links.map((l) => (
       <a href={l.href} class="nav-row" aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a>
     ))}
-    <a href="/contact" class="btn btn-primary" style="margin-top:16px;">Book an Assessment</a>
+    <a href="/contact" class="btn btn-primary" style="margin-top:16px;">Start a project</a>
   </nav>
 </header>
 

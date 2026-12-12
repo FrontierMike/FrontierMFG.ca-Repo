@@ -21,11 +21,16 @@ export default {
     }
 
     // Lightwell no longer has its own page (it was "Baseline" before that).
-    // Keep shared links working by sending them to the Measure step, where
-    // Lightwell is described.
+    // Keep shared links working by sending them to its note on Services.
     if (["/lightwell", "/lightwell/", "/baseline", "/baseline/"].includes(url.pathname)) {
-      url.pathname = "/how-it-works";
-      url.hash = "measure";
+      url.pathname = "/services";
+      url.hash = "lightwell";
+      return Response.redirect(url.toString(), 301);
+    }
+
+    // The Learn section became the Blog. Posts keep their slugs.
+    if (url.pathname === "/learn" || url.pathname.startsWith("/learn/")) {
+      url.pathname = url.pathname.replace(/^\/learn/, "/blog");
       return Response.redirect(url.toString(), 301);
     }
 

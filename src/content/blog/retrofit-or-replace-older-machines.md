@@ -1,7 +1,7 @@
 ---
 title: "Retrofit or replace? Modernizing older machines"
 description: When an older machine is worth new controls, and when it's time to replace it.
-category: benefits
+topic: automation
 pubDate: 2026-10-14
 draft: true
 ---

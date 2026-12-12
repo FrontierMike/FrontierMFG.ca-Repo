@@ -1,99 +1,103 @@
 ---
-import { ArrowRight, Eye, Ruler, Cog, BadgeCheck, Lock } from '@lucide/astro';
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import PageHero from '../components/PageHero.astro';
-import BookCta from '../components/BookCta.astro';
-import SectionHead from '../components/SectionHead.astro';
-import DimensionLine from '../components/DimensionLine.astro';
-import ProcessDiagram from '../components/ProcessDiagram.astro';
 import ExampleChart from '../components/ExampleChart.astro';
+import ContactCta from '../components/ContactCta.astro';
 
-// One sentence per node for the diagram; the full copy is in `steps` below.
-const overview = [
-  { name: 'See', icon: Eye, href: '#see', copy: 'We walk your floor and pull the records you already keep.' },
-  { name: 'Measure', icon: Ruler, href: '#measure', copy: 'We turn them into a baseline in hours and dollars.' },
-  { name: 'Automate', icon: Cog, href: '#automate', copy: 'We fix what pays back fastest.' },
-  { name: 'Prove', icon: BadgeCheck, href: '#prove', copy: 'We measure again against the same baseline.' },
-];
-
-// `id` doubles as the anchor; /lightwell and /baseline redirect to #measure.
 const steps = [
   {
-    id: 'see', name: 'See', icon: Eye,
-    copy: 'We walk your floor, talk to your operators, and pull the records you already keep: production counts, downtime, scrap, and overtime.',
+    title: 'Look',
+    what: 'We visit, see the problem running, and talk to the operators and maintenance people who live with it. We take measurements, photos, and any records you have.',
+    get: "A clear statement of the problem, and a straight answer on whether we're the right fit.",
+    yours: 'An hour or two on the floor with the people who know the job.',
   },
   {
-    id: 'measure', name: 'Measure', icon: Ruler,
-    copy: "We turn that into a baseline in hours and dollars, so you can see where time and output are going. Today that's time studies and your own records.",
-    note: 'Lightwell, our machine monitoring system, is in development and will automate this step.',
-    chart: true,
+    title: 'Scope',
+    what: 'We write down what will be designed and built, what it has to do, what it costs, and when it will be done.',
+    get: 'A written scope, price and schedule, before any design work starts.',
+    yours: "Read it, ask questions, and sign off when it's right.",
   },
   {
-    id: 'automate', name: 'Automate', icon: Cog,
-    copy: "We recommend the fixes that pay back fastest. Sometimes that's a fixture or a process change; sometimes it's a cobot (collaborative robot) cell or a controls retrofit. Payback is calculated from your numbers.",
-    link: { href: '/payback-calculator', label: 'Try the payback math yourself' },
+    title: 'Design',
+    what: '3D models and drawings, built for how your shop or your suppliers actually make things.',
+    get: 'Models, a drawing package and a bill of materials.',
+    yours: 'Two reviews: one at concept, one before anything is cut.',
   },
   {
-    id: 'prove', name: 'Prove', icon: BadgeCheck,
-    copy: 'After the project, we measure again against the same baseline, so the result is your numbers, not our claims.',
+    title: 'Build & support',
+    what: 'Parts are fabricated and machined, then the equipment is installed, commissioned and handed over with operator training. We stay available after handover for adjustments.',
+    get: 'Working equipment, documentation, and operators who know how to run it.',
+    yours: 'Access for the install, and a few people for training.',
   },
 ];
+
+const measureSteps = ['Baseline', 'Rank by payback', 'Fix', 'Measure again'];
 ---
 <Base
-  title="How It Works: See, Measure, Automate, Prove — Frontier MFG"
-  description="How we approach automation for BC manufacturers: see your floor, measure a baseline, automate what pays back fastest, then measure again to prove it."
-  breadcrumb={[['How It Works', '/how-it-works']]}
+  title="How We Work: Look, Scope, Design, Build — Frontier MFG"
+  description="Every project goes through the same four steps, from one fixture to a full machine: a visit to your floor, a written scope and price, design reviews, then build, install and support."
+  breadcrumb={[['How we work', '/how-it-works']]}
 >
   <Header />
   <main>
-
     <PageHero
-      eyebrow="How it works"
-      title="Measure first. Automate what pays. Prove it."
-      lead="Four steps, in the same order every time. You see the numbers before you spend, and again after the work is done."
-    >
-      <a href="/contact" class="btn btn-primary">Book a Productivity Assessment <ArrowRight class="arrow" size={18} stroke-width={2} aria-hidden="true" /></a>
-    </PageHero>
+      eyebrow="How we work"
+      title="No surprises between the first visit and a running machine."
+      lead="Every project goes through the same four steps, whether it's one fixture or a full machine. You know what you're getting and what it costs before design starts."
+    />
 
-    <section class="band-light blueprint section">
-      <div class="wrap">
-        <SectionHead eyebrow="The method" title="Four steps, one baseline." lead="Everything we recommend is measured against the same numbers, before and after." />
-        <ProcessDiagram steps={overview} />
+    <section class="band-dark" style="padding-block:clamp(64px,7vw,104px);">
+      <div class="wrap" style="display:flex;flex-direction:column;gap:24px;">
+        {steps.map((s, i) => (
+          <article class="cells" data-reveal style="border-radius:3px;background:var(--color-steel-900);">
+            <div style="flex:0 1 260px;min-width:0;padding:28px;background:var(--color-ink);display:flex;flex-direction:column;gap:10px;">
+              <span class="label">Step {String(i + 1).padStart(2, '0')}</span>
+              <h2 class="display" style="font-size:40px;line-height:1;">{s.title}</h2>
+            </div>
+            <div style="flex:2 1 380px;min-width:0;padding:28px;">
+              <h3 class="label-muted" style="margin:0 0 10px;font-weight:500;">What happens</h3>
+              <p style="margin:0;">{s.what}</p>
+            </div>
+            <div style="flex:1 1 240px;min-width:0;padding:28px;">
+              <h3 class="label" style="margin:0 0 10px;font-weight:500;">You get</h3>
+              <p style="margin:0;color:var(--text);font-weight:500;">{s.get}</p>
+            </div>
+            <div style="flex:1 1 240px;min-width:0;padding:28px;">
+              <h3 class="label-muted" style="margin:0 0 10px;font-weight:500;">Your part</h3>
+              <p style="margin:0;">{s.yours}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
 
-        <DimensionLine label="Step by step" class="my-16 md:my-24" />
-
-        <div style="display:flex;flex-direction:column;gap:clamp(56px,7vw,88px);">
-          {steps.map((s, i) => {
-            const Icon = s.icon;
-            return (
-              <article id={s.id} class:list={['anchor grid gap-10 items-start', s.chart && 'lg:grid-cols-2']}>
-                <div data-reveal style="max-width:760px;">
-                  <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px;">
-                    <span class="icon-tile"><Icon size={22} stroke-width={1.6} aria-hidden="true" /></span>
-                    <span class="label" style="font-size:13px;">{String(i + 1).padStart(2, '0')} / {s.name}</span>
-                  </div>
-                  <h2 class="display h2" style="font-size:clamp(2rem,1.5rem+2vw,3rem);">{s.name}</h2>
-                  <p style="margin:16px 0 0;font-size:18px;line-height:1.65;">{s.copy}</p>
-                  {s.chart && (
-                    <>
-                      <p style="margin:18px 0 0;font-size:16.5px;line-height:1.6;padding-left:16px;border-left:3px solid var(--accent-rule);">{s.note}</p>
-                      <p style="display:flex;align-items:center;gap:10px;margin:20px 0 0;color:var(--text);font-weight:600;"><Lock size={18} stroke-width={1.75} aria-hidden="true" style="color:var(--accent-text);" /> Your data stays yours.</p>
-                    </>
-                  )}
-                  {s.link && <a href={s.link.href} class="link" style="display:inline-block;margin-top:20px;">{s.link.label}</a>}
-                </div>
-                {s.chart && <div data-reveal style="--reveal-delay:120ms;"><ExampleChart /></div>}
-              </article>
-            );
-          })}
+    <section id="measure" class="band-steel" style="padding-block:clamp(64px,7vw,104px);">
+      <div class="wrap" style="display:flex;flex-wrap:wrap;gap:48px 64px;align-items:center;">
+        <div data-reveal style="flex:1 1 480px;min-width:0;">
+          <div class="label" style="margin-bottom:14px;">When the right fix isn't obvious</div>
+          <h2 class="display h2-sm">Measure first, then fix what pays.</h2>
+          <p style="margin:18px 0 0;font-size:18px;">Some projects need numbers before anyone spends money. Then we start with a Productivity Assessment: a baseline of where hours, scrap and downtime go, a payback estimate for each possible fix, and the same measurement again afterwards to check the result.</p>
+          <ol style="list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px;">
+            {measureSteps.map((m, i) => (
+              <li class="label-text" style="font-weight:400;border:1.5px solid var(--frame);padding:8px 12px;border-radius:3px;">{i + 1} · {m}</li>
+            ))}
+          </ol>
+          <a href="/services#assessment" class="link" style="display:inline-block;margin-top:28px;">About the Productivity Assessment →</a>
+        </div>
+        <div style="flex:1 1 460px;min-width:0;">
+          <ExampleChart />
         </div>
       </div>
     </section>
 
-    <BookCta title="Step one is a walk of your floor." />
-
+    <ContactCta
+      title="Step one is a walk of your floor."
+      copy="Tell us what's going on and we'll set up a visit. We reply within one business day."
+      phone
+      email={false}
+    />
   </main>
   <Footer />
 </Base>

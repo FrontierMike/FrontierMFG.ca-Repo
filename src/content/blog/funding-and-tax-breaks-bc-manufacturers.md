@@ -1,7 +1,7 @@
 ---
 title: Funding and tax breaks for BC manufacturers
 description: An overview of the federal and provincial programs that can lower the cost of an automation project in BC.
-category: benefits
+topic: automation
 pubDate: 2026-10-14
 draft: true
 ---

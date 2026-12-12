@@ -1,7 +1,7 @@
 ---
 title: "OEE (Overall Equipment Effectiveness) explained: measure it with a clipboard before buying anything"
 description: What OEE is, how to work it out by hand, and why measuring first beats buying a system first.
-category: methods
+topic: lean
 pubDate: 2026-10-14
 draft: true
 ---

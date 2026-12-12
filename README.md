@@ -25,7 +25,7 @@ Cloudflare Worker (frontiermfgwebsite)
 ## Tech stack
 
 - Astro (static output), Tailwind CSS v4 (design tokens — see Theming below)
-- Fonts: Barlow Condensed, IBM Plex Sans, IBM Plex Mono, self-hosted from `@fontsource` packages via Astro's font API
+- Fonts: Archivo (variable: weight and width axes), IBM Plex Sans, IBM Plex Mono, self-hosted from `@fontsource` packages via Astro's font API
 - Icons: Lucide (`@lucide/astro`)
 - Cloudflare Workers + Static Assets (`wrangler`)
 - Resend (transactional email)
@@ -45,8 +45,10 @@ Cloudflare Worker (frontiermfgwebsite)
 │   └── og-image.py              # regenerates public/og-image.png (one-off tool)
 ├── src/
 │   ├── content/
-│   │   ├── learn/               # Learn articles (.md / .mdx)
+│   │   ├── blog/                # blog posts (.md / .mdx)
 │   │   └── case-studies/        # case studies; _template.md shows the format
+│   ├── assets/
+│   │   └── mike-wait.jpg        # headshot (Home and About), resized to WebP at build
 │   ├── content.config.ts        # collection schemas
 │   ├── data/
 │   │   ├── site.ts              # business NAP, service area, services, form options
@@ -60,27 +62,25 @@ Cloudflare Worker (frontiermfgwebsite)
 │   │   ├── Header.astro         # sticky nav + mobile menu
 │   │   ├── Footer.astro         # footer nav + NAP block
 │   │   ├── ContactForm.astro    # the lead form (posts to /api/contact)
-│   │   ├── BookCta.astro        # closing "Book a Productivity Assessment" band
-│   │   ├── PageHero.astro       # inner-page hero (blueprint grid + dimension line)
-│   │   ├── SectionHead.astro    # eyebrow label + H2 + lead
-│   │   ├── ProcessDiagram.astro # See → Measure → Automate → Prove, connected
-│   │   ├── ExampleChart.astro   # "Example data" chart in the Measure step
+│   │   ├── ContactCta.astro     # closing "Start a project" band
+│   │   ├── PageHero.astro       # inner-page hero on the drafting grid
+│   │   ├── SectionHead.astro    # eyebrow label + H2 + lead (+ optional link)
+│   │   ├── ClampDrawing.astro   # home hero: pneumatic clamp fixture shop drawing (SVG)
+│   │   ├── ExampleChart.astro   # "Example data" chart on How we work
 │   │   ├── LeaderCallout.astro  # leader-line annotation for the chart (SVG)
-│   │   ├── DimensionLine.astro  # technical-drawing dimension divider
-│   │   ├── CredentialsStrip.astro # trades / BCIT / custom builds strip
-│   │   └── ServiceIcon.astro    # Lucide icon per service id
+│   │   └── ServiceIcon.astro    # line icon per service id
 │   └── pages/
 │       ├── index.astro          # home
-│       ├── how-it-works.astro   # See / Measure / Automate / Prove
-│       ├── services.astro       # the four services
-│       ├── learn/               # Learn index + article template
+│       ├── how-it-works.astro   # How we work: Look / Scope / Design / Build & support
+│       ├── services.astro       # the six services + Productivity Assessment
+│       ├── blog/                # blog index (drawing register) + post template
 │       ├── payback-calculator.astro  # client-side only; nothing stored or sent
 │       ├── case-studies/        # index + template (hidden while empty)
 │       ├── about.astro
-│       ├── contact.astro        # Book a Productivity Assessment + service area
+│       ├── contact.astro        # Start a project (lead form) + service area
 │       └── sitemap.xml.ts       # generates /sitemap.xml at build time
 ├── worker/
-│   └── index.js                 # Worker: serves assets + handles /api/contact
+│   └── index.js                 # Worker: serves assets, /api/contact, old-URL redirects
 ├── wrangler.jsonc               # Worker config (name, main, assets dir/binding)
 ├── astro.config.mjs             # Astro config (site URL, MDX, fonts, Tailwind via Vite)
 ├── .nvmrc                       # pins Node 22 for the build
@@ -89,14 +89,14 @@ Cloudflare Worker (frontiermfgwebsite)
 
 Each page composes `Header` and `Footer` inside `layouts/Base.astro`.
 
-### Learn articles and case studies
+### Blog posts and case studies
 
 Both are content collections (`src/content.config.ts`). Frontmatter:
 
-| Field | Learn | Case studies |
+| Field | Blog | Case studies |
 |---|---|---|
 | `title`, `description` | required | required |
-| `category` | `benefits` or `methods` | — |
+| `topic` | `lean`, `scrap`, `setup`, `machines`, `fluid-power` or `automation` (labels in `src/data/content.ts`) | — |
 | `industry` | — | optional |
 | `pubDate` | required | required |
 | `draft` | default `false` | default `false` |
@@ -106,10 +106,11 @@ Both are content collections (`src/content.config.ts`). Frontmatter:
   them out of the pages, the sitemap, and the nav. To publish, set
   `draft: false` and update `pubDate`.
 - **Case studies** stay out of the nav and the sitemap, and `/case-studies` is
-  noindex, until the first one is published. The hidden "Automation backed by
-  your own numbers." section on the home page appears at the same time. Copy
+  noindex, until the first one is published. Copy
   `src/content/case-studies/_template.md` to start one; files beginning with `_`
   are ignored.
+- The blog was called Learn until December 2026. The Worker redirects
+  `/learn` and `/learn/*` to `/blog` with the same slug.
 - There is no RSS feed.
 
 > Note: this project does **not** use a Cloudflare Pages `functions/` directory. Server logic lives in `worker/index.js` (Workers, not Pages).
@@ -198,37 +199,37 @@ Build command: `npm run build` · Output/assets: `./dist`
 
 ## Theming
 
-Charcoal and steel with one safety-orange accent. Every colour and font is a
-token in the `@theme` block of `src/styles/global.css`, with a comment on each
-saying what it is for; pages never hard-code hex values.
+"Shop drawing", dark: charcoal ground, steel panels, light linework and one
+safety-orange accent. Every colour and font is a token in the `@theme` block
+of `src/styles/global.css`, with a comment on each saying what it is for.
 
-**Bands.** Every section is either `band-dark` (ink) or `band-light` (paper).
-Components read role variables (`--text`, `--text-body`, `--text-muted`,
-`--accent-text`, `--card`, `--line`) that each band sets, so the same card,
-heading, or form field works on either. The home page alternates dark → light
-→ dark → light → dark.
+**Bands.** Sections alternate between `band-dark` (ink, `#16181B`) and
+`band-steel` (`#1E2328`). Components read role variables (`--text`,
+`--text-body`, `--text-muted`, `--accent-text`, `--card`, `--line`, `--frame`)
+that each band sets; cards take the opposite surface so they stand off the
+section behind them. `band-light` is kept as an alias of `band-steel`.
 
-**Contrast rules** (all WCAG AA, checked with axe-core on every page):
+**Type.** Headings are Archivo at `font-stretch: 112%`, weight 800, sentence
+case (`.display`, `.h1`, `.h2`, `.h3`). Labels are IBM Plex Mono in caps
+(`.label`, `.label-muted`, `.label-text`). Body is IBM Plex Sans.
+
+**Contrast rules** (WCAG AA):
 
 | Use | Token | Ratio |
 |---|---|---|
-| Orange labels, icons on dark | `--color-safety` | 6.5:1 on ink |
-| Orange labels, icons on light | `--color-safety-deep` | 6.0:1 on paper (4.9:1 on grid lines) |
+| Body text | `--color-steel-200` | 10.9:1 on ink, 9.6:1 on steel |
+| Muted text | `--color-steel-400` | 5.0:1 on steel; not for body copy on `--color-steel-800` strips |
+| Orange labels | `--color-safety` | 6.3:1 on ink, 5.6:1 on steel |
 | Button text | `--color-ink` on `--color-safety` | 6.5:1 |
 | Button hover | `--color-ink` on `--color-safety-hover` | 8.1:1 |
-| Muted text on dark | `--color-steel-400` | 5.7:1 on ink |
-| Muted text on light | `--color-steel-500` | 5.8:1 on paper |
 
-Plain `--color-safety` is only 2.5:1 on paper, so on light bands it is for
-decorative rules and stripes only, never text or icons. Never put white text
-on orange. `--color-safety-dark` (the brief's hover colour) drops ink text to
-4.3:1, so buttons hover lighter instead and it is used for rules on light.
+Never put white text on orange.
 
-**Motifs.** `.blueprint` (a faint grid: blueprint on dark bands, drafting
-paper on light ones; its line colours come from the band), dark `.card-head`
-strips on the process cards and the example chart, `DimensionLine`, `LeaderCallout`, numbered labels (`02 / MEASURE`), and
-`.hazard` stripes, which appear in exactly two places: the top of the closing
-CTA band and the bottom of the footer. Keep it at two.
+**Motifs.** `.blueprint` (a faint 32px drafting grid, on heroes and the
+assessment band), `.card-head` and `.card-strip` header strips, the "From the
+record" boxes (`.record`), ruled cell grids (`.cells`), numbered labels
+(`01 / WHAT WE DO`), the hero shop drawing, the footer drawn as a title block,
+and the `.hazard` stripe at the top of the closing call-to-action band.
 
 **Motion.** Elements marked `data-reveal` fade and rise once when scrolled
 into view (script in `Base.astro`); the example chart's bars grow in; the
@@ -236,9 +237,9 @@ calculator's results count up. Page changes use the browser's native
 cross-document view transitions (CSS `@view-transition`). All of it is off
 under `prefers-reduced-motion`, and content is never hidden if JS doesn't run.
 
-**Photos.** None yet. Each place a real photo should go is marked
-`TODO: photo` (hero, About, Services). No stock robot-arm or generic factory
-images, and no AI-generated imagery.
+**Photos.** Mike's headshot (`src/assets/mike-wait.jpg`) on Home and About.
+No stock robot-arm or generic factory images. A real shop-floor photo would
+suit the Home "Who you'll work with" section.
 
 ---
 
@@ -269,7 +270,7 @@ What is in place:
 | Canonical URLs, per-page OG/Twitter cards | `src/layouts/Base.astro` |
 | `ProfessionalService` schema, 17 municipalities in `areaServed` | `src/data/schema.ts` |
 | `Service` schema | `src/pages/services.astro` |
-| `Article` schema | `src/pages/learn/[...slug].astro` |
+| `BlogPosting` schema | `src/pages/blog/[...slug].astro` |
 | `BreadcrumbList` schema | every inner page, via the `breadcrumb` prop |
 | Visible service-area section | `src/pages/contact.astro` (`#service-area`) |
 | `robots.txt`, `sitemap.xml` | `public/`, `src/pages/sitemap.xml.ts` |

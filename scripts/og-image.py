@@ -17,26 +17,30 @@ W, H, S = 1200, 630, 2           # final size, and supersampling factor
 PAD = 80
 
 # Tokens from src/styles/global.css
-INK    = "#15181B"
-PAPER  = "#F5F6F7"
+INK    = "#16181B"
+PAPER  = "#F3F1EC"
 STEEL  = "#8A939C"
 SAFETY = "#F47B20"
-GRID_MINOR = (138, 147, 156, 13)  # 5%
-GRID_MAJOR = (138, 147, 156, 20)  # 8%
+GRID   = (138, 147, 156, 18)  # 7%
 
-FONTS = "node_modules/@fontsource"
-display = lambda px: ImageFont.truetype(f"{FONTS}/barlow-condensed/files/barlow-condensed-latin-700-normal.woff", px * S)
-mono = lambda px: ImageFont.truetype(f"{FONTS}/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff", px * S)
+
+def display(px):
+    """Archivo, heavy and semi-expanded, as the site's headings (weight 800, width 112)."""
+    f = ImageFont.truetype("node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2", px * S)
+    f.set_variation_by_axes([800, 112])
+    return f
+
+
+mono = lambda px: ImageFont.truetype("node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff", px * S)
 
 img = Image.new("RGB", (W * S, H * S), INK)
 d = ImageDraw.Draw(img, "RGBA")
 
-# Blueprint grid, as on the site's dark bands: 24px minor, 120px major.
-for step, fill in ((24, GRID_MINOR), (120, GRID_MAJOR)):
-    for x in range(0, W * S, step * S):
-        d.line([(x, 0), (x, H * S)], fill=fill, width=S)
-    for y in range(0, H * S, step * S):
-        d.line([(0, y), (W * S, y)], fill=fill, width=S)
+# Drafting grid, as on the site's heroes: one faint 32px grid.
+for x in range(0, W * S, 32 * S):
+    d.line([(x, 0), (x, H * S)], fill=GRID, width=S)
+for y in range(0, H * S, 32 * S):
+    d.line([(0, y), (W * S, y)], fill=GRID, width=S)
 
 
 def tracked(xy, text, font, fill, em=0.0):
@@ -53,30 +57,23 @@ def diamond(cx, cy, r, fill):
     d.polygon([(cx, cy - r), (cx + r, cy), (cx, cy + r), (cx - r, cy)], fill=fill)
 
 
-def dimension(x0, x1, y, color):
-    """The site's dimension line: end ticks, arrowheads, a thin rule."""
-    d.line([(x0, y), (x1, y)], fill=color, width=S)
-    for x in (x0, x1):
-        d.line([(x, y - 8 * S), (x, y + 8 * S)], fill=color, width=S)
-    a = 9 * S
-    d.polygon([(x0, y), (x0 + a, y - 3.5 * S), (x0 + a, y + 3.5 * S)], fill=color)
-    d.polygon([(x1, y), (x1 - a, y - 3.5 * S), (x1 - a, y + 3.5 * S)], fill=color)
-
-
 # --- Logo lockup -----------------------------------------------------------
 diamond(PAD * S + 8 * S, 86 * S, 8 * S, SAFETY)
-x = tracked((PAD * S + 26 * S, 68 * S), "FRONTIER", display(34), PAPER, 0.04)
-tracked((x + 8 * S, 68 * S), "MFG", display(34), SAFETY, 0.04)
+x = tracked((PAD * S + 26 * S, 70 * S), "FRONTIER", display(30), PAPER, 0.02)
+tracked((x + 8 * S, 70 * S), "MFG", display(30), SAFETY, 0.02)
 
-# --- Label, headline, dimension line --------------------------------------
-tracked((PAD * S, 196 * S), "AUTOMATION & SYSTEMS INTEGRATION", mono(16), SAFETY, 0.14)
-for i, line in enumerate(["PRACTICAL AUTOMATION", "FOR BC MANUFACTURERS."]):
-    d.text((PAD * S, (226 + i * 94) * S), line, font=display(104), fill=PAPER)
-dimension(PAD * S, (W - PAD) * S, 448 * S, STEEL)
+# --- Label and headline --------------------------------------------------
+tracked((PAD * S, 168 * S), "MACHINE DESIGN · FIXTURES · PNEUMATICS · AUTOMATION", mono(16), SAFETY, 0.12)
+headline = ["Machines, fixtures", "and fixes for BC", "manufacturers."]
+size = 92
+while max(d.textlength(l, font=display(size)) for l in headline) > (W - 2 * PAD) * S:
+    size -= 2
+for i, line in enumerate(headline):
+    d.text((PAD * S, (204 + i * size * 1.02) * S), line, font=display(size), fill=PAPER)
 
 # --- Location line ----------------------------------------------------------
-x = tracked((PAD * S, 506 * S), "BASED IN SURREY, BC", mono(16), SAFETY, 0.12)
-tracked((x + 24 * S, 506 * S), "SERVING METRO VANCOUVER & THE FRASER VALLEY", mono(16), STEEL, 0.12)
+x = tracked((PAD * S, 530 * S), "BASED IN SURREY, BC", mono(16), SAFETY, 0.12)
+tracked((x + 24 * S, 530 * S), "SERVING METRO VANCOUVER & THE FRASER VALLEY", mono(16), STEEL, 0.12)
 
 # --- Hazard stripe along the bottom edge -----------------------------------
 top, h, band = (H - 12) * S, 12 * S, 14 * S

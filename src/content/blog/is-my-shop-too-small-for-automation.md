@@ -1,7 +1,7 @@
 ---
 title: Is my shop too small for automation?
 description: Automation isn't only for big plants. How to tell whether a job in your shop is worth automating, whatever your size.
-category: benefits
+topic: automation
 pubDate: 2026-10-14
 draft: true
 ---

@@ -17,28 +17,27 @@ const contactRows = [
   { label: 'Serving', value: 'Metro Vancouver & the Fraser Valley' },
 ];
 
-const covers = [
-  'A walk of your floor',
-  'Short interviews with your operators',
-  'Your own records: production counts, downtime, scrap, and overtime',
-  'A savings and payback estimate',
+const nextSteps = [
+  'We reply within one business day, usually with a few questions',
+  'If it looks like a fit, we set up a visit to see the problem running',
+  'You get a written scope and price before any design work starts',
 ];
 ---
 <Base
-  title="Book a Productivity Assessment — Frontier MFG"
-  description="Book a Productivity Assessment: a short on-site audit for BC manufacturers that ends with a savings and payback estimate built from your own numbers."
+  title="Start a Project — Frontier MFG"
+  description="Tell us about the machine, fixture, part or process. Frontier MFG designs custom machines, fixtures, pneumatic and hydraulic systems and automation for BC manufacturers, and replies within one business day."
   breadcrumb={[['Contact', '/contact']]}
 >
   <Header />
   <main>
 
     <PageHero
-      eyebrow="Book an assessment"
-      title="Book a Productivity Assessment."
-      lead="A short on-site audit of your shop that ends with a savings and payback estimate. Tell us a little about your shop and we'll reply within one business day. Questions about anything else are welcome too."
+      eyebrow="Start a project"
+      title="Tell us what's going on."
+      lead="A few lines about the machine, fixture, part or process is enough to start. We reply within one business day. Booking a Productivity Assessment? Pick it from the list."
     />
 
-    <section class="band-light blueprint section">
+    <section class="band-steel section">
       <div class="wrap grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] items-start">
         <div>
           <dl style="margin:0;display:flex;flex-direction:column;">
@@ -52,9 +51,9 @@ const covers = [
             ))}
           </dl>
           <div class="card" style="margin-top:32px;padding:26px;">
-            <div class="label" style="margin-bottom:16px;">What the assessment covers</div>
+            <div class="label" style="margin-bottom:16px;">What happens next</div>
             <ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;">
-              {covers.map((c, i) => (
+              {nextSteps.map((c, i) => (
                 <li style="display:flex;gap:14px;font-size:16px;line-height:1.5;"><span class="mono" style="color:var(--accent-text);font-weight:500;">{String(i + 1).padStart(2, '0')}</span> {c}</li>
               ))}
             </ol>
@@ -72,7 +71,7 @@ const covers = [
         <SectionHead
           eyebrow="Service area"
           title="On your floor, anywhere in Metro Vancouver and the Fraser Valley."
-          lead={`An assessment happens on your floor, not over email. We're based in ${business.locality}, ${business.regionName}, and we drive out to shops across the region.`}
+          lead={`The first step happens on your floor, not over email. We're based in ${business.locality}, ${business.regionName}, and we drive out to shops across the region.`}
           gap={48}
         />
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

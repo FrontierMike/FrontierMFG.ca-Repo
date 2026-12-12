@@ -1,0 +1,67 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import { ArrowLeft } from '@lucide/astro';
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import ContactCta from '../../components/ContactCta.astro';
+import { SITE_URL, abs } from '../../data/site';
+import { ORG_ID } from '../../data/schema';
+import { getBlogPosts, topicLabel } from '../../data/content';
+
+export const getStaticPaths = (async () =>
+  (await getBlogPosts()).map((entry) => ({ params: { slug: entry.id }, props: { entry } }))
+) satisfies GetStaticPaths;
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { title, description, topic, pubDate, draft } = entry.data;
+const dateFmt = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
+const articleSchema = [{
+  '@type': 'BlogPosting',
+  '@id': `${abs(`/blog/${entry.id}`)}#article`,
+  headline: title,
+  description,
+  datePublished: pubDate.toISOString(),
+  author: { '@id': `${SITE_URL}/#mike-wait` },
+  publisher: { '@id': ORG_ID },
+}];
+---
+<Base
+  title={`${title} — Frontier MFG`}
+  description={description}
+  breadcrumb={[['Blog', '/blog'], [title, `/blog/${entry.id}`]]}
+  schema={articleSchema}
+  noindex={draft}
+>
+  <Header />
+  <main>
+    <article>
+      <header class="band-dark blueprint" style="border-bottom:1.5px solid var(--frame);">
+        <div class="wrap" style="max-width:928px;padding-block:clamp(56px,7vw,96px);">
+          <a href="/blog" class="nav-link" style="display:inline-flex;align-items:center;gap:8px;font-size:14px;margin-bottom:26px;"><ArrowLeft size={16} stroke-width={1.75} aria-hidden="true" /> Blog</a>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:20px;">
+            <span class="label">{topicLabel(topic)}</span>
+            <span class="label-muted">{dateFmt.format(pubDate)}</span>
+            {draft && <span class="pill">Draft · not published</span>}
+          </div>
+          <h1 class="display" style="font-size:clamp(2.25rem,1.6rem + 2.4vw,3.5rem);line-height:1.05;">{title}</h1>
+          <p class="lead" style="margin-top:24px;">{description}</p>
+        </div>
+      </header>
+
+      <div class="band-dark">
+        <div class="wrap prose-article" style="max-width:928px;padding-block:clamp(56px,7vw,96px);">
+          <Content />
+        </div>
+      </div>
+    </article>
+
+    <ContactCta>
+      <p style="font-size:15.5px;margin:24px 0 0;">Want a rough payback number first? <a href="/payback-calculator" class="link">Try the payback calculator</a></p>
+    </ContactCta>
+  </main>
+  <Footer />
+</Base>
