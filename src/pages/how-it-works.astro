@@ -9,25 +9,25 @@ import ContactCta from '../components/ContactCta.astro';
 const steps = [
   {
     title: 'Look',
-    what: 'We visit, see the problem running, and talk to the operators and maintenance people who live with it. We take measurements, photos, and any records you have.',
-    get: "A clear statement of the problem, and a straight answer on whether we’re the right fit.",
+    what: 'We visit, watch the problem running with you, and talk to the operators and maintenance people who live with it. We take measurements and photos, and go through any records you have.',
+    get: "A shared understanding of the problem, and a straight answer on whether we’re the right fit.",
     yours: 'An hour or two on the floor with the people who know the job.',
   },
   {
     title: 'Scope',
-    what: 'We write down what will be designed and built, what it has to do, what it costs, and when it will be done.',
+    what: 'We agree with you on what will be designed and built, what it has to do, what it costs, and when it will be done, and put it in writing.',
     get: 'A written scope, price and schedule, before any design work starts.',
-    yours: "Read it, ask questions, and sign off when it’s right.",
+    yours: "Read it, push back on anything that doesn’t fit, and sign off when it’s right.",
   },
   {
     title: 'Design',
-    what: '3D models and drawings, built for how your shop or your suppliers actually make things.',
+    what: '3D models and drawings, shaped by your team’s feedback and built for how your shop or your suppliers actually make things.',
     get: 'Models, a drawing package and a bill of materials.',
-    yours: 'Two reviews: one at concept, one before anything is cut.',
+    yours: 'Two reviews with your team: one at concept, one before anything is cut. Their input changes the design.',
   },
   {
     title: 'Build & support',
-    what: 'Parts are fabricated and machined, then the equipment is installed, commissioned and handed over with operator training. We stay available after handover for adjustments.',
+    what: 'Parts are fabricated and machined, then the equipment is installed, commissioned and handed over with training, so your people can run and maintain it. We stay available after handover for adjustments.',
     get: 'Working equipment, documentation, and operators who know how to run it.',
     yours: 'Access for the install, and a few people for training.',
   },
@@ -43,8 +43,8 @@ const measureSteps = ['Baseline', 'Rank by payback', 'Fix', 'Measure again'];
   <Header />
   <main id="main">
     <PageHero
-      title="No surprises between the first visit and a running machine."
-      lead="Every project goes through the same four steps, whether it’s one fixture or a full machine. You know what you’re getting and what it costs before design starts."
+      title="No surprises, and no decisions made without you."
+      lead="Every project goes through the same four steps, whether it’s one fixture or a full machine. Your people are involved in each one, and you know what you’re getting and what it costs before design starts."
     />
 
     <section class="section section--first" aria-label="The four steps">
@@ -83,7 +83,7 @@ const measureSteps = ['Baseline', 'Rank by payback', 'Fix', 'Measure again'];
 
     <ContactCta
       title="Step one is a walk of your floor."
-      copy="Tell us what’s going on and we’ll set up a visit. We reply within one business day."
+      copy="Tell us what’s going on and we’ll set up a time to walk it with you. We reply within one business day."
       phone
       email={false}
     />

@@ -60,10 +60,10 @@ const alsoList = [
 ];
 
 const steps = [
-  { n: '01', title: 'Look', copy: 'We come to your floor, see the problem running, and talk to the people who deal with it.' },
-  { n: '02', title: 'Scope', copy: 'You get a written scope and price before any design work starts.' },
-  { n: '03', title: 'Design', copy: 'Models and drawings, reviewed with you at concept and again before anything is cut.' },
-  { n: '04', title: 'Build & support', copy: 'Fabrication, install, commissioning and operator training, with support after handover.' },
+  { n: '01', title: 'Look', copy: 'We come to your floor, watch the problem with you, and learn from the people who deal with it every day.' },
+  { n: '02', title: 'Scope', copy: 'We agree the scope and price with you, in writing, before any design work starts.' },
+  { n: '03', title: 'Design', copy: 'Models and drawings, shaped by your team’s input at concept and again before anything is cut.' },
+  { n: '04', title: 'Build & support', copy: 'Fabrication, install and commissioning, then training so your people own it, with support after handover.' },
 ];
 ---
 <Base>
@@ -78,8 +78,8 @@ const steps = [
         <div class="sheet__inner">
           <div class="poster__grid">
             <div class="poster__text">
-              <h1 id="hero-title">Machines, fixtures and fixes for BC manufacturers.</h1>
-              <p class="lead">Custom machine design, pneumatics and hydraulics, automation and process improvement, from a designer who spent a decade welding, machining and doing millwright work first.</p>
+              <h1 id="hero-title">Machines, fixtures and fixes, worked out with you.</h1>
+              <p class="lead">You know your parts, your people and your floor. We bring the design and build: custom machines, pneumatics and hydraulics, automation and process improvement, backed by a decade of welding, machining and millwright work.</p>
               <div class="actions">
                 <a href="/contact" class="btn btn--primary">Start a project</a>
                 <a href="/services" class="btn">See what we do</a>
@@ -146,7 +146,7 @@ const steps = [
             <div class="who__text">
               <h3 class="who__name">Mike Wait, B.Eng, EIT</h3>
               <p>I started welding in 2011 and spent the next decade on the floor in marine, sawmill and structural shops, welding, machining and doing millwright work. Since my mechanical engineering degree at BCIT, I’ve designed custom automated machines, production tooling and fixtures, and high-volume vehicle components.</p>
-              <p class="strong">The trades background means designs get built the way they were drawn.</p>
+              <p class="strong">The trades background means I speak the same language as your operators and maintenance crew, and designs get built the way they were drawn.</p>
               <dl class="status">
                 {credentials.map((c) => <div><dt>{c.label}</dt><dd>{c.value}</dd></div>)}
               </dl>
@@ -163,7 +163,7 @@ const steps = [
         <div class="qa">
           <SectionHead
             title="What do you work on?"
-            lead="From the first sketch to a machine that runs. Six kinds of work under one roof. Most projects use more than one of them, and one designer stays with yours from start to finish."
+            lead="From the first sketch to a machine that runs. Six kinds of work under one roof. Most projects use more than one, and the same designer works with your team from the first visit to handover."
             link={{ href: '/services', label: 'All services in detail' }}
           />
           <ul class="rows">
@@ -186,7 +186,7 @@ const steps = [
         <div class="qa">
           <SectionHead
             title="How does a project run?"
-            lead="Four steps, the same every time."
+            lead="Four steps, with you involved in each one."
             link={{ href: '/how-it-works', label: 'How we work, in detail' }}
           />
           <ol class="route">
@@ -208,7 +208,7 @@ const steps = [
           <div class="close__head">
             <h2>Not sure where to start?</h2>
             <p class="display-s">Book a Productivity Assessment.</p>
-            <p>A short on-site audit. We walk your floor, go through your production counts, downtime and scrap, and rank the possible fixes by payback, before you spend on any of them.</p>
+            <p>A short on-site audit, done with you. We walk your floor together, go through your production counts, downtime and scrap, and rank the possible fixes by payback, so you decide what is worth spending on.</p>
             <div class="actions">
               <a href="/services#assessment" class="btn btn--primary">About the assessment</a>
               <a href="/payback-calculator" class="btn">Open the payback calculator</a>
@@ -225,7 +225,7 @@ const steps = [
 
     <ContactCta
       title="Have a machine, fixture or process problem?"
-      copy="Tell us what’s going on. We reply within one business day."
+      copy="Tell us what’s going on, and we’ll work through it with you. We reply within one business day."
       phone
     />
   </main>
