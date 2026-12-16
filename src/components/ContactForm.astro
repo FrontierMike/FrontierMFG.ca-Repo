@@ -8,21 +8,21 @@
 import { serviceOptions } from '../data/site';
 ---
 <form id="contact-form" class="form well">
-  <p class="small">We reply within one business day</p>
+  <p class="form__note">We reply within one business day. Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
   <input type="text" name="company-website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;" />
   <div class="form__pair">
     <div class="field">
-      <label for="cf-first">First name</label>
+      <label for="cf-first">First name <span class="req" aria-hidden="true">*</span></label>
       <input id="cf-first" name="first-name" type="text" autocomplete="given-name" required class="input" />
     </div>
     <div class="field">
-      <label for="cf-last">Last name</label>
+      <label for="cf-last">Last name <span class="req" aria-hidden="true">*</span></label>
       <input id="cf-last" name="last-name" type="text" autocomplete="family-name" required class="input" />
     </div>
   </div>
   <div class="form__pair">
     <div class="field">
-      <label for="cf-email">Email</label>
+      <label for="cf-email">Email <span class="req" aria-hidden="true">*</span></label>
       <input id="cf-email" name="email" type="email" autocomplete="email" required class="input" />
     </div>
     <div class="field">
@@ -37,7 +37,7 @@ import { serviceOptions } from '../data/site';
     </select>
   </div>
   <div class="field">
-    <label for="cf-message">Message</label>
+    <label for="cf-message">Message <span class="req" aria-hidden="true">*</span></label>
     <textarea id="cf-message" name="message" rows="4" required class="input" placeholder="What’s the machine, part or process, and what’s going wrong?"></textarea>
   </div>
   <button type="submit" class="btn btn--primary btn--block">Send request</button>
@@ -55,7 +55,10 @@ import { serviceOptions } from '../data/site';
       status.style.color = ok ? 'var(--color-ok)' : 'var(--color-bad)';
       status.style.display = 'block';
     };
+    const label = btn.textContent;
     btn.disabled = true;
+    btn.setAttribute('aria-busy', 'true');
+    btn.textContent = 'Sending…';
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
@@ -73,5 +76,7 @@ import { serviceOptions } from '../data/site';
       show('Could not send your message. Please email info@frontiermfg.ca directly.', false);
     }
     btn.disabled = false;
+    btn.removeAttribute('aria-busy');
+    btn.textContent = label;
   });
 </script>

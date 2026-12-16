@@ -1,7 +1,6 @@
 ---
-// Masthead: the links on the left, the wordmark large in the centre, the one
-// action on the right, a 2px rule under it. Under 76rem the links fold into
-// a menu.
+// Masthead: the wordmark on the left, the links and the one action on the
+// right. Under 64rem (1024px) the links fold into a menu.
 import { getCaseStudies } from '../data/content';
 
 // Case Studies joins the nav on its own once the first one is published.
@@ -31,7 +30,7 @@ const isActive = (href: string) => !href.includes('#') && (path === href || path
     <div class="mast__end">
       <a href="/contact" class="btn btn--s">Start a project</a>
     </div>
-    <button id="menu-btn" class="mast__menu" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+    <button id="menu-btn" class="mast__menu" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
   </div>
   <nav id="mobile-menu" class="mast__drawer" aria-label="Main">
     {links.map((l) => (
@@ -44,9 +43,20 @@ const isActive = (href: string) => !href.includes('#') && (path === href || path
 <script>
   const btn = document.getElementById('menu-btn');
   const menu = document.getElementById('mobile-menu');
+  const close = () => {
+    menu?.classList.remove('open');
+    btn?.setAttribute('aria-expanded', 'false');
+  };
   btn?.addEventListener('click', () => {
     const open = menu?.classList.toggle('open');
     btn.setAttribute('aria-expanded', String(!!open));
+  });
+  // Escape closes the open menu and puts focus back on the button.
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu?.classList.contains('open')) {
+      close();
+      btn?.focus();
+    }
   });
   menu?.querySelectorAll('a').forEach((a) =>
     a.addEventListener('click', () => {

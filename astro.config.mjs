@@ -16,10 +16,10 @@ export default defineConfig({
   // MDX for Learn articles and case studies (plain .md works without it).
   integrations: [mdx()],
   fonts: [
-    // Everything but the wordmark: Chivo Mono, one variable file (400, 500, 800).
-    { provider: fontProviders.local(), name: 'Chivo Mono', cssVariable: '--font-chivo-mono', fallbacks: ['ui-monospace', 'monospace'],
+    // Everything but the wordmark: Inter, one variable file (400 to 700).
+    { provider: fontProviders.local(), name: 'Inter', cssVariable: '--font-inter', fallbacks: ['system-ui', 'Arial', 'sans-serif'],
       options: { variants: [{ weight: '100 900', style: 'normal',
-        src: ['@fontsource-variable/chivo-mono/files/chivo-mono-latin-wght-normal.woff2'] }] } },
+        src: ['@fontsource-variable/inter/files/inter-latin-wght-normal.woff2'] }] } },
     // The wordmark only (the brand): Archivo's semi-expanded heavy cut.
     { provider: fontProviders.local(), name: 'Archivo', cssVariable: '--font-archivo', fallbacks: ['Arial', 'sans-serif'],
       options: { variants: [{ weight: '100 900', stretch: '62% 125%', style: 'normal',

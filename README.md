@@ -25,7 +25,7 @@ Cloudflare Worker (frontiermfgwebsite)
 ## Tech stack
 
 - Astro (static output), Tailwind CSS v4 (design tokens — see Theming below)
-- Fonts: Archivo (variable: weight and width axes), IBM Plex Sans, IBM Plex Mono, self-hosted from `@fontsource` packages via Astro's font API
+- Fonts: Inter (all text) and Archivo (the wordmark; variable weight and width axes), self-hosted from `@fontsource` packages via Astro's font API
 - Icons: Lucide (`@lucide/astro`)
 - Cloudflare Workers + Static Assets (`wrangler`)
 - Resend (transactional email)

@@ -5,9 +5,19 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SectionHead from '../components/SectionHead.astro';
 import ClampDrawing from '../components/ClampDrawing.astro';
+import ServiceIcon from '../components/ServiceIcon.astro';
 import ContactCta from '../components/ContactCta.astro';
 import { services } from '../data/site';
 import mike from '../assets/mike-wait.jpg';
+
+// Proof strip under the hero (Trust & Authority): the facts already stated on
+// the page, pulled up to the first screen.
+const proof = [
+  { k: 'B.Eng Mechanical', v: 'BCIT' },
+  { k: 'EIT', v: 'Engineers & Geoscientists BC' },
+  { k: 'Since 2011', v: 'Welding, machining and millwright work' },
+  { k: '1 business day', v: 'Reply to every enquiry' },
+];
 
 const credentials = [
   { label: 'Degree', value: 'B.Eng Mechanical, BCIT' },
@@ -70,31 +80,63 @@ const steps = [
   <Header />
   <main id="main">
 
-    <!-- Hero: a drawing sheet, zoned like the drawing it holds -->
-    <section class="poster" aria-labelledby="hero-title">
-      <div class="sheet">
-        <ol class="sheet__zones sheet__zones--x" aria-hidden="true"><li>1</li><li>2</li><li>3</li><li>4</li></ol>
-        <ol class="sheet__zones sheet__zones--y" aria-hidden="true"><li>A</li><li>B</li><li>C</li></ol>
-        <div class="sheet__inner">
-          <div class="poster__grid">
-            <div class="poster__text">
-              <h1 id="hero-title">Machines, fixtures and fixes for BC manufacturers.</h1>
-              <p class="lead">You know your parts, your people and your floor. We bring the design and build: custom machines, pneumatics and hydraulics, automation and process improvement, backed by a decade of welding, machining and millwright work.</p>
-              <div class="actions">
-                <a href="/contact" class="btn btn--primary">Start a project</a>
-                <a href="/services" class="btn">See what we do</a>
-              </div>
-            </div>
-            <figure class="poster__drawing">
-              <ClampDrawing />
-            </figure>
+    <!-- Hero: headline and one action, the shop drawing beside it -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <p class="eyebrow">Design and build · Surrey, BC</p>
+          <h1 id="hero-title">Machines, fixtures and fixes for BC manufacturers.</h1>
+          <p class="lead">You know your parts, your people and your floor. We bring the design and build: custom machines, pneumatics and hydraulics, automation and process improvement, backed by a decade of welding, machining and millwright work.</p>
+          <div class="actions">
+            <a href="/contact" class="btn btn--primary">Start a project <span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
+            <a href="/services" class="btn">See what we do</a>
           </div>
+        </div>
+        <figure class="hero__drawing">
+          <ClampDrawing />
+          <figcaption class="hero__caption">Drawing FM-001: pneumatic clamp fixture</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Proof strip: credentials and the reply promise, on the first screen -->
+    <section class="proof" aria-label="Credentials">
+      <div class="container">
+        <ul class="proof__list">
+          {proof.map((p) => (
+            <li><span class="proof__k">{p.k}</span><span class="proof__v">{p.v}</span></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- What the studio does: one card per service -->
+    <section id="services" class="section">
+      <div class="container">
+        <div class="qa">
+          <SectionHead
+            title="What do you work on?"
+            lead="From the first sketch to a machine that runs. Six kinds of work under one roof. Most projects use more than one, and the same designer works with your team from the first visit to handover."
+            link={{ href: '/services', label: 'All services in detail' }}
+          />
+          <ul class="svc-cards">
+            {services.map((s) => (
+              <li>
+                <a href={`/services#${s.id}`} class="svc-card">
+                  <span class="svc-card__icon"><ServiceIcon id={s.id} size={28} /></span>
+                  <h3>{s.title}</h3>
+                  <p>{s.summary}</p>
+                  <span class="svc-card__more">Details <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
 
     <!-- The work: an index of projects, the first opened as a case -->
-    <section id="work" class="section section--first">
+    <section id="work" class="section">
       <div class="container">
         <div class="qa">
           <SectionHead
@@ -157,29 +199,6 @@ const steps = [
       </div>
     </section>
 
-    <!-- What the studio does, as a short list -->
-    <section id="services" class="section">
-      <div class="container">
-        <div class="qa">
-          <SectionHead
-            title="What do you work on?"
-            lead="From the first sketch to a machine that runs. Six kinds of work under one roof. Most projects use more than one, and the same designer works with your team from the first visit to handover."
-            link={{ href: '/services', label: 'All services in detail' }}
-          />
-          <ul class="rows">
-            {services.map((s) => (
-              <li>
-                <a href={`/services#${s.id}`} class="rows__row">
-                  <h3 class="rows__title">{s.title}</h3>
-                  <p class="rows__text">{s.summary}</p>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </section>
-
     <!-- How a project runs: four plates on one route -->
     <section class="section section--s">
       <div class="container">
@@ -202,7 +221,7 @@ const steps = [
     </section>
 
     <!-- The assessment: the payback formula as a sign -->
-    <section class="section section--l grid-paper">
+    <section class="section section--l inverse grid-paper">
       <div class="container">
         <div class="qa cols">
           <div class="close__head">
